@@ -10,7 +10,6 @@ const FOOTER_LINKS = [
 ];
 
 const INTERNAL_SYSTEM_URL = 'https://gen-lang-client-0621052252.web.app/';
-const ECATALOG_URL = 'https://gen-lang-client-0621052252.web.app/?catalog=1&c=3843cdd5-98a3-49e8-9d1d-738447212794';
 
 export default function Footer() {
   const [logoError, setLogoError] = useState(false);
@@ -57,18 +56,6 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>General Supplier &amp; Integrated ERP Solutions · Bekasi Regency, West Java</span>
             <span aria-hidden="true" className="hidden text-slate-300 sm:inline">
-              ·
-            </span>
-            <a
-              href={ECATALOG_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 font-medium text-[#155799] transition-colors hover:text-[#0B2C4D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#155799]"
-            >
-              <span>E-Catalog</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-            <span aria-hidden="true" className="text-slate-300">
               ·
             </span>
             <a

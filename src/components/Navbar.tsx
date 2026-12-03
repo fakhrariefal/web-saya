@@ -47,19 +47,15 @@ export default function Navbar({ onRequestRfq }: NavbarProps) {
           aria-label="Primary Navigation"
           className="hidden items-center gap-7 md:flex"
         >
-          {NAV_LINKS.map((link) => {
-            const isExternal = link.href.startsWith('http');
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="whitespace-nowrap shrink-0 text-sm font-medium text-slate-600 transition-colors duration-150 hover:text-[#0B2C4D] hover:underline hover:decoration-[#E5B23A] hover:decoration-2 hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#155799]"
-              >
-                {link.label}
-              </a>
-            );
-          })}
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="whitespace-nowrap shrink-0 text-sm font-medium text-slate-600 transition-colors duration-150 hover:text-[#0B2C4D] hover:underline hover:decoration-[#E5B23A] hover:decoration-2 hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#155799]"
+            >
+              {link.label}
+            </a>
+          ))}
         </nav>
 
         <div className="flex shrink-0 items-center gap-3">
@@ -86,20 +82,16 @@ export default function Navbar({ onRequestRfq }: NavbarProps) {
       {mobileMenuOpen && (
         <div className="border-t border-slate-200 bg-white px-6 py-4 md:hidden">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => {
-              const isExternal = link.href.startsWith('http');
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  onClick={handleNavClick}
-                  className="flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-slate-700 transition-colors hover:bg-[#F3F6FA] hover:text-[#0B2C4D]"
-                >
-                  {link.label}
-                </a>
-              );
-            })}
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={handleNavClick}
+                className="flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-slate-700 transition-colors hover:bg-[#F3F6FA] hover:text-[#0B2C4D]"
+              >
+                {link.label}
+              </a>
+            ))}
             <button
               type="button"
               onClick={() => {
