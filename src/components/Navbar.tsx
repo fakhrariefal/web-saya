@@ -7,11 +7,11 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Tentang Kami', href: '#tentang-kami' },
-  { label: 'Kategori Pengadaan', href: '#kategori' },
-  { label: 'E-Katalog', href: ECATALOG_URL },
-  { label: 'Cara Kerja', href: '#cara-kerja' },
-  { label: 'Legalitas', href: '#legalitas' },
+  { label: 'About Us', href: '#about' },
+  { label: 'Categories', href: '#categories' },
+  { label: 'E-Catalog', href: ECATALOG_URL },
+  { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Legality', href: '#legality' },
 ];
 
 export default function Navbar({ onRequestRfq }: NavbarProps) {
@@ -28,7 +28,7 @@ export default function Navbar({ onRequestRfq }: NavbarProps) {
         <a
           href="#top"
           className="flex shrink-0 items-center whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#155799]"
-          aria-label="PT DomestiQ Hub Indonesia — Beranda"
+          aria-label="PT DomestiQ Hub Indonesia — Home"
         >
           {!logoError ? (
             <img
@@ -45,10 +45,7 @@ export default function Navbar({ onRequestRfq }: NavbarProps) {
           )}
         </a>
 
-        <nav
-          aria-label="Navigasi Utama"
-          className="hidden items-center gap-7 md:flex"
-        >
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((link) => {
             const isExternal = link.href.startsWith('http');
             return (
@@ -70,14 +67,14 @@ export default function Navbar({ onRequestRfq }: NavbarProps) {
             onClick={onRequestRfq}
             className="hidden min-h-[40px] cursor-pointer items-center justify-center whitespace-nowrap shrink-0 rounded-lg bg-[#E5B23A] px-5 py-2 font-display text-sm font-bold text-[#0B2C4D] transition-colors duration-150 hover:bg-[#d8a42b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C4D] sm:inline-flex"
           >
-            Ajukan Penawaran
+            Request Quote
           </button>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-[#0B2C4D] transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155799] md:hidden"
-            aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -87,7 +84,7 @@ export default function Navbar({ onRequestRfq }: NavbarProps) {
 
       {mobileMenuOpen && (
         <div className="border-t border-slate-200 bg-white px-6 py-4 md:hidden">
-          <nav aria-label="Navigasi Mobile" className="flex flex-col gap-1">
+          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const isExternal = link.href.startsWith('http');
               return (
@@ -110,7 +107,7 @@ export default function Navbar({ onRequestRfq }: NavbarProps) {
               }}
               className="mt-2 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#E5B23A] px-5 py-2.5 font-display text-sm font-bold text-[#0B2C4D] transition-colors hover:bg-[#d8a42b]"
             >
-              Ajukan Penawaran
+              Request Quote
             </button>
           </nav>
         </div>

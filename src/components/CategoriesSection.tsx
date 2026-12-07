@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, HardHat, Laptop, PackageCheck } from 'lucide-react';
+import { ArrowUpRight, Check, HardHat, Laptop, Leaf, PackageCheck } from 'lucide-react';
 import { PROCUREMENT_CATEGORIES, type ProcurementCategoryItem } from '../data/companyData';
 import type { ProcurementCategoryOption } from '../utils/rfq';
 
@@ -19,32 +19,34 @@ function renderCategoryIcon(id: ProcurementCategoryItem['id']) {
       return <HardHat {...props} />;
     case 'project-recurring':
       return <PackageCheck {...props} />;
+    case 'spices-raw':
+      return <Leaf {...props} />;
   }
 }
 
 export default function CategoriesSection({ onSelectCategoryForRfq }: CategoriesSectionProps) {
   return (
-    <section id="kategori" className="bg-[#F3F6FA] py-16 sm:py-20 lg:py-24">
+    <section id="categories" className="bg-[#F3F6FA] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#155799]">
-              Layanan &amp; Kategori Pengadaan
+              Procurement Scope &amp; Categories
             </p>
             <h2
               className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0B2C4D] sm:text-3xl lg:text-[34px]"
               style={{ textWrap: 'balance' }}
             >
-              Tiga Kategori Utama untuk Menjawab Kebutuhan Operasional Perusahaan
+              Four Core Categories Built for Corporate Operations &amp; Production
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-slate-600">
-            Setiap kategori dirancang agar perusahaan memperoleh barang sesuai spesifikasi kerja,
-            tepat waktu, dan mudah dipertanggungjawabkan secara administratif.
+            Every supply category is structured so companies receive goods and raw materials to exact
+            work specifications, on time, and backed by orderly documentation.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
           {PROCUREMENT_CATEGORIES.map((category) => (
             <article
               key={category.id}
@@ -56,7 +58,7 @@ export default function CategoriesSection({ onSelectCategoryForRfq }: Categories
                     {renderCategoryIcon(category.id)}
                   </div>
                   <span className="font-mono text-xs font-semibold text-[#155799] tabular-nums">
-                    Kategori {category.code}
+                    Category {category.code}
                   </span>
                 </div>
 
@@ -94,7 +96,7 @@ export default function CategoriesSection({ onSelectCategoryForRfq }: Categories
                   onClick={() => onSelectCategoryForRfq(category.rfqCategory)}
                   className="mt-4 inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0B2C4D] px-4 py-2.5 font-display text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#155799] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C4D]"
                 >
-                  <span>Minta Penawaran Kategori Ini</span>
+                  <span>Request Quote for This Category</span>
                   <ArrowUpRight className="h-4 w-4 text-[#E5B23A]" aria-hidden="true" />
                 </button>
               </div>

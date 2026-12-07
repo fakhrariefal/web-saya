@@ -13,11 +13,11 @@ import type { ProcurementCategoryOption } from './utils/rfq';
 
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<ProcurementCategoryOption>(
-    'Pengadaan Multi-Kategori (Gabungan)'
+    'Multi-Category Procurement (Combined)'
   );
 
   const scrollToInquiry = () => {
-    const target = document.getElementById('kontak');
+    const target = document.getElementById('contact');
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
     }

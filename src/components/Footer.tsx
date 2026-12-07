@@ -3,12 +3,12 @@ import { ExternalLink } from 'lucide-react';
 import { ECATALOG_URL } from '../utils/rfq';
 
 const FOOTER_LINKS = [
-  { label: 'Tentang Kami', href: '#tentang-kami' },
-  { label: 'Kategori Pengadaan', href: '#kategori' },
-  { label: 'E-Katalog', href: '#e-katalog' },
-  { label: 'Cara Kerja', href: '#cara-kerja' },
-  { label: 'Legalitas', href: '#legalitas' },
-  { label: 'Ajukan Penawaran', href: '#kontak' },
+  { label: 'About Us', href: '#about' },
+  { label: 'Categories', href: '#categories' },
+  { label: 'E-Catalog', href: '#e-catalog' },
+  { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Legality', href: '#legality' },
+  { label: 'Request Quote', href: '#contact' },
 ];
 
 export default function Footer() {
@@ -21,7 +21,7 @@ export default function Footer() {
           <a
             href="#top"
             className="inline-flex shrink-0 items-center"
-            aria-label="Kembali ke atas — PT DomestiQ Hub Indonesia"
+            aria-label="Back to top — PT DomestiQ Hub Indonesia"
           >
             {!logoError ? (
               <img
@@ -38,7 +38,7 @@ export default function Footer() {
             )}
           </a>
 
-          <nav aria-label="Navigasi Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {FOOTER_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -64,7 +64,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 font-medium text-[#155799] transition-colors hover:text-[#0B2C4D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#155799]"
             >
-              <span>Buka E-Katalog B2B</span>
+              <span>Open B2B E-Catalog</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>

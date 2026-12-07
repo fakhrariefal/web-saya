@@ -2,7 +2,8 @@ export type ProcurementCategoryOption =
   | 'IT Equipment & Office Infrastructure'
   | 'Industrial Supplies & MRO'
   | 'Project Materials & Recurring Operations'
-  | 'Pengadaan Multi-Kategori (Gabungan)';
+  | 'Spices & Industrial Raw Materials'
+  | 'Multi-Category Procurement (Combined)';
 
 export interface RfqFormInput {
   picAndCompany: string;
@@ -34,7 +35,7 @@ export function isValidBusinessContact(rawContact: string): boolean {
   const digitsOnly = trimmed.replace(/[\s\-().+]/g, '');
   if (!/^\d+$/.test(digitsOnly)) return false;
 
-  // Nomor seluler/kantor Indonesia maupun internasional: 9 hingga 15 digit
+  // Indonesian or international business/mobile phone numbers: 9 to 15 digits
   return digitsOnly.length >= 9 && digitsOnly.length <= 15;
 }
 
@@ -45,16 +46,16 @@ export function validateRfqInput(input: RfqFormInput): {
   const errors: RfqValidationErrors = {};
 
   if (input.picAndCompany.trim().length < 3) {
-    errors.picAndCompany = 'Mohon isi nama PIC dan nama perusahaan Anda (minimal 3 karakter).';
+    errors.picAndCompany = 'Please enter your PIC name and company name (at least 3 characters).';
   }
 
   if (!isValidBusinessContact(input.contact)) {
-    errors.contact = 'Masukkan nomor WhatsApp aktif atau alamat email bisnis yang valid.';
+    errors.contact = 'Enter a valid WhatsApp number or business email address.';
   }
 
   if (input.summary.trim().length < 10) {
     errors.summary =
-      'Tuliskan ringkasan kebutuhan barang, spesifikasi, atau jumlah unit (minimal 10 karakter).';
+      'Provide a summary of required items, specifications, or quantities (at least 10 characters).';
   }
 
   return {
@@ -65,15 +66,15 @@ export function validateRfqInput(input: RfqFormInput): {
 
 export function buildWhatsAppRfqUrl(input: RfqFormInput): string {
   const messageLines = [
-    'Halo Tim PT DomestiQ Hub Indonesia,',
+    'Hello PT DomestiQ Hub Indonesia Team,',
     '',
-    'Kami ingin mengajukan permintaan penawaran harga (RFQ) melalui www.domestiqhub.com:',
-    `- Nama PIC & Perusahaan: ${input.picAndCompany.trim()}`,
-    `- Kontak Bisnis (WA/Email): ${input.contact.trim()}`,
-    `- Kategori Pengadaan: ${input.category}`,
-    `- Ringkasan Kebutuhan: ${input.summary.trim()}`,
+    'We would like to submit a Request for Quotation (RFQ) via www.domestiqhub.com:',
+    `- PIC & Company Name: ${input.picAndCompany.trim()}`,
+    `- Business Contact (WA/Email): ${input.contact.trim()}`,
+    `- Procurement Category: ${input.category}`,
+    `- Requirement Summary: ${input.summary.trim()}`,
     '',
-    'Mohon informasikan ketersediaan barang, estimasi pengiriman, dan penawaran resmi dari tim Anda. Terima kasih.',
+    'Please share product availability, delivery estimates, and an official quotation from your team. Thank you.',
   ];
 
   const encodedText = encodeURIComponent(messageLines.join('\n'));

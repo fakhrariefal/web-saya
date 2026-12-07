@@ -25,25 +25,25 @@ function renderReasonIcon(iconName: WhyChooseReason['iconName']) {
 export default function WhyChooseSection() {
   return (
     <section
-      id="keunggulan"
+      id="advantages"
       className="border-t border-slate-200/80 bg-[#F3F6FA] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#155799]">
-              Keunggulan Kemitraan
+              Partnership Advantages
             </p>
             <h2
               className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0B2C4D] sm:text-3xl lg:text-[34px]"
               style={{ textWrap: 'balance' }}
             >
-              Kenapa Perusahaan Memilih PT DomestiQ Hub Indonesia?
+              Why Companies Work with PT DomestiQ Hub Indonesia
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-slate-600">
-            Lima alasan praktis mengapa tim pengadaan perusahaan mempercayakan pasokan rutin maupun
-            kebutuhan proyek melalui satu pintu bersama kami.
+            Five practical reasons corporate procurement teams consolidate routine supply, factory
+            raw materials, and project sourcing through one partner.
           </p>
         </div>
 

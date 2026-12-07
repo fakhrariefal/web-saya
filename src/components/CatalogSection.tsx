@@ -10,24 +10,24 @@ export default function CatalogSection() {
     ECATALOG_STEPS.find((step) => step.id === activeStepId) ?? ECATALOG_STEPS[0];
 
   return (
-    <section id="e-katalog" className="border-t border-slate-200/80 bg-white py-16 sm:py-20 lg:py-24">
+    <section id="e-catalog" className="border-t border-slate-200/80 bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Side: Practical Value & Direct CTA */}
           <div className="lg:col-span-6">
             <p className="text-sm font-semibold text-[#155799]">
-              Alat Bantu Pemilihan Produk
+              Product Selection Support Tool
             </p>
             <h2
               className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0B2C4D] sm:text-3xl lg:text-[34px]"
               style={{ textWrap: 'balance' }}
             >
-              E-Katalog Interaktif B2B untuk Menyusun Kebutuhan Lebih Cepat
+              Interactive B2B E-Catalog to Prepare Requirements Faster
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Agar tim pengadaan maupun divisi teknis Anda tidak membuang waktu menanyakan daftar
-              produk satu per satu, kami menyediakan E-Katalog Interaktif B2B sebagai sarana bantu
-              pemilihan produk yang ringkas dan praktis.
+              So your purchasing and technical teams never waste time asking for product sheets one
+              by one, we provide an Interactive B2B E-Catalog as a practical tool to shortlist items
+              and prepare quotation requests efficiently.
             </p>
 
             <div className="mt-7 divide-y divide-slate-200 border-t border-b border-slate-200">
@@ -35,11 +35,11 @@ export default function CatalogSection() {
                 <Layers className="mt-0.5 h-5 w-5 shrink-0 text-[#E5B23A]" aria-hidden="true" />
                 <div>
                   <h3 className="font-display text-sm font-bold text-[#0B2C4D]">
-                    Telusuri Produk Berdasarkan Kategori
+                    Browse Products by Category
                   </h3>
                   <p className="mt-1 text-sm text-slate-600">
-                    Temukan perangkat IT kantor, perlengkapan MRO &amp; K3, hingga material proyek
-                    dalam pengelompokan yang rapi.
+                    Explore office IT hardware, MRO &amp; safety supplies, project materials, and
+                    industrial spice commodities in clearly organized categories.
                   </p>
                 </div>
               </div>
@@ -51,11 +51,11 @@ export default function CatalogSection() {
                 />
                 <div>
                   <h3 className="font-display text-sm font-bold text-[#0B2C4D]">
-                    Pilih Item Sesuai Kebutuhan Perusahaan
+                    Select Items Matching Your Specifications
                   </h3>
                   <p className="mt-1 text-sm text-slate-600">
-                    Tandai produk dan spesifikasi yang dibutuhkan oleh unit kerja Anda sebelum
-                    mengajukan permintaan penawaran.
+                    Mark the exact products and specifications needed by your operating units before
+                    submitting a formal quotation request.
                   </p>
                 </div>
               </div>
@@ -64,11 +64,11 @@ export default function CatalogSection() {
                 <FileDown className="mt-0.5 h-5 w-5 shrink-0 text-[#E5B23A]" aria-hidden="true" />
                 <div>
                   <h3 className="font-display text-sm font-bold text-[#0B2C4D]">
-                    Ekspor Brosur PDF Custom Otomatis
+                    Export Custom PDF Brochures Automatically
                   </h3>
                   <p className="mt-1 text-sm text-slate-600">
-                    Hasilkan dokumen brosur PDF berisi item pilihan Anda untuk memudahkan diskusi
-                    internal, persetujuan anggaran, atau lampiran RFQ.
+                    Generate a custom PDF brochure containing your selected items to streamline
+                    internal discussions, budget approvals, or RFQ attachments.
                   </p>
                 </div>
               </div>
@@ -81,15 +81,15 @@ export default function CatalogSection() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap shrink-0 rounded-lg bg-[#E5B23A] px-6 py-3 font-display text-sm font-bold text-[#0B2C4D] transition-colors duration-150 hover:bg-[#d8a42b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C4D]"
               >
-                <span>Akses E-Katalog Interaktif</span>
+                <span>Open Interactive E-Catalog</span>
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
 
               <a
-                href="#kontak"
+                href="#contact"
                 className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap shrink-0 rounded-lg border border-slate-300 bg-white px-5 py-3 font-display text-sm font-semibold text-[#0B2C4D] transition-colors hover:border-[#0B2C4D] hover:bg-[#F3F6FA]"
               >
-                Kirim Daftar ke Tim Kami
+                Send Item List to Our Team
               </a>
             </div>
           </div>
@@ -100,21 +100,21 @@ export default function CatalogSection() {
               <div className="flex items-center justify-between border-b border-slate-200 bg-[#0B2C4D] px-6 py-4 text-white">
                 <div>
                   <p className="font-display text-sm font-bold">
-                    Cara Memanfaatkan E-Katalog B2B
+                    How to Use the B2B E-Catalog
                   </p>
                   <p className="text-xs text-slate-300">
-                    Pilih langkah di bawah untuk melihat ringkasan alurnya
+                    Select a step below to preview the workflow
                   </p>
                 </div>
-                <span className="font-mono text-xs font-medium text-[#E5B23A] tabular-nums">
-                  3 Langkah
+                <span className="font-mono text-xs font-medium whitespace-nowrap shrink-0 text-[#E5B23A] tabular-nums">
+                  3 Steps
                 </span>
               </div>
 
               <div className="border-b border-slate-200 bg-white p-2">
                 <div
                   role="tablist"
-                  aria-label="Langkah Penggunaan E-Katalog"
+                  aria-label="E-Catalog Usage Steps"
                   className="grid grid-cols-3 gap-1.5"
                 >
                   {ECATALOG_STEPS.map((step) => {
@@ -164,7 +164,7 @@ export default function CatalogSection() {
 
                 <div className="mt-5 border-t border-slate-200 pt-4">
                   <p className="text-xs font-semibold text-[#0B2C4D]">
-                    Nilai praktis:{' '}
+                    Practical value:{' '}
                     <span className="font-normal text-slate-600">
                       {activeStep.practicalOutcome}
                     </span>

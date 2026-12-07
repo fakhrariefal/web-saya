@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CheckCircle2, FileText, HardHat, Laptop, PackageCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, FileText, HardHat, Laptop, Leaf, PackageCheck } from 'lucide-react';
 import { ECATALOG_URL } from '../utils/rfq';
 
 interface HeroSectionProps {
@@ -9,20 +9,26 @@ const HERO_CATEGORIES = [
   {
     code: '01',
     title: 'IT Equipment & Office Infrastructure',
-    subtitle: 'Laptop enterprise, server, networking, printer & perangkat kantor',
+    subtitle: 'Enterprise laptops, servers, networking, printers & office gear',
     icon: 'it' as const,
   },
   {
     code: '02',
     title: 'Industrial Supplies & MRO',
-    subtitle: 'APD / PPE K3, tools maintenance, spare parts & utilities pabrik',
+    subtitle: 'Safety PPE gear, maintenance tools, spare parts & plant utilities',
     icon: 'mro' as const,
   },
   {
     code: '03',
     title: 'Project Materials & Recurring Operations',
-    subtitle: 'Komponen listrik, material fasilitas & pasokan operasional berkala',
+    subtitle: 'Electrical components, facility materials & scheduled consumables',
     icon: 'project' as const,
+  },
+  {
+    code: '04',
+    title: 'Spices & Industrial Raw Materials',
+    subtitle: 'Dried spices & spice powders supplied for factory raw materials',
+    icon: 'spices' as const,
   },
 ];
 
@@ -55,13 +61,14 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
             </h1>
 
             <p className="mt-5 font-display text-lg font-semibold text-[#155799] sm:text-xl">
-              Solusi pengadaan terintegrasi untuk kebutuhan operasional perusahaan.
+              Integrated procurement solutions for corporate operational and production needs.
             </p>
 
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-[17px]">
-              Sederhanakan pengadaan perangkat IT kantor, suplai industri &amp; MRO, hingga material
-              proyek perusahaan Anda melalui satu mitra resmi. Lebih ringkas dalam koordinasi,
-              terukur dalam jadwal pasokan, dan siap mendukung kebutuhan rutin maupun berbasis proyek.
+              Simplify procurement across corporate IT infrastructure, industrial &amp; MRO
+              supplies, project materials, as well as dried spices and spice powders for factory raw
+              materials through a single official partner. Streamlined coordination and dependable
+              delivery schedules.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -70,7 +77,7 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
                 onClick={onConsultClick}
                 className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap shrink-0 rounded-lg bg-[#E5B23A] px-6 py-3 font-display text-sm font-bold text-[#0B2C4D] transition-colors duration-150 hover:bg-[#d8a42b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C4D]"
               >
-                <span>Ajukan Permintaan Penawaran</span>
+                <span>Request a Quotation</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
 
@@ -81,7 +88,7 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-[#0B2C4D]/25 bg-white px-6 py-3 font-display text-sm font-semibold text-[#0B2C4D] transition-colors duration-150 hover:border-[#0B2C4D] hover:bg-[#F3F6FA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155799]"
               >
                 <BookOpen className="h-4 w-4 text-[#155799]" aria-hidden="true" />
-                <span>Buka E-Katalog B2B</span>
+                <span>Open B2B E-Catalog</span>
               </a>
             </div>
           </div>
@@ -92,14 +99,14 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
               <div className="flex items-center justify-between bg-[#0B2C4D] px-6 py-4 text-white">
                 <div>
                   <p className="font-display text-sm font-bold tracking-[0.01em]">
-                    Cakupan Pengadaan Utama
+                    Core Procurement Scope
                   </p>
                   <p className="mt-0.5 text-xs text-slate-300">
-                    Pasokan barang rutin &amp; kebutuhan proyek B2B
+                    Routine operations &amp; B2B project supply
                   </p>
                 </div>
-                <span className="font-mono text-xs font-semibold text-[#E5B23A] tabular-nums">
-                  3 Kategori
+                <span className="font-mono text-xs font-semibold whitespace-nowrap shrink-0 text-[#E5B23A] tabular-nums">
+                  4 Categories
                 </span>
               </div>
 
@@ -107,8 +114,8 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
                 {HERO_CATEGORIES.map((item) => (
                   <a
                     key={item.code}
-                    href="#kategori"
-                    className="group flex items-start gap-3.5 px-6 py-4 transition-colors hover:bg-[#F3F6FA]/70"
+                    href="#categories"
+                    className="group flex items-start gap-3.5 px-6 py-3.5 transition-colors hover:bg-[#F3F6FA]/70"
                   >
                     <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0B2C4D]/6 text-[#155799] transition-colors group-hover:bg-[#0B2C4D] group-hover:text-[#E5B23A]">
                       {item.icon === 'it' && <Laptop className="h-4 w-4" aria-hidden="true" />}
@@ -116,6 +123,7 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
                       {item.icon === 'project' && (
                         <PackageCheck className="h-4 w-4" aria-hidden="true" />
                       )}
+                      {item.icon === 'spices' && <Leaf className="h-4 w-4" aria-hidden="true" />}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
@@ -137,7 +145,7 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
               <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-[#F3F6FA] px-6 py-3.5">
                 <div className="flex items-center gap-2 text-xs font-medium text-[#0B2C4D]">
                   <FileText className="h-4 w-4 shrink-0 text-[#155799]" aria-hidden="true" />
-                  <span>Ekspor brosur PDF custom via E-Katalog</span>
+                  <span>Export custom PDF brochures via E-Catalog</span>
                 </div>
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E5B23A]" aria-hidden="true" />
               </div>
@@ -149,26 +157,26 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
         <div className="mt-12 grid w-full grid-cols-1 gap-5 border-t border-slate-200 pt-7 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-slate-200">
           <div className="sm:pr-6">
             <p className="font-mono text-lg font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
-              3 Kategori Utama
+              4 Core Categories
             </p>
             <p className="mt-1 text-sm leading-snug text-slate-600">
-              IT Infrastructure, Industrial MRO &amp; Project Materials
+              IT Infrastructure, MRO, Projects &amp; Industrial Spices
             </p>
           </div>
           <div className="sm:px-6">
             <p className="font-mono text-lg font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
-              1 Mitra Resmi
+              1 Official Partner
             </p>
             <p className="mt-1 text-sm leading-snug text-slate-600">
-              Koordinasi terpusat dari penawaran hingga serah terima
+              Centralized coordination from quotation to handover
             </p>
           </div>
           <div className="sm:pl-6">
             <p className="font-mono text-lg font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
-              E-Katalog B2B
+              B2B E-Catalog
             </p>
             <p className="mt-1 text-sm leading-snug text-slate-600">
-              Telusuri produk &amp; ekspor brosur PDF custom otomatis
+              Browse products &amp; export custom PDF brochures automatically
             </p>
           </div>
         </div>
