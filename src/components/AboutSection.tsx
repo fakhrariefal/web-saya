@@ -1,9 +1,12 @@
+import { CalendarCheck2, ClipboardCheck } from 'lucide-react';
+
 export default function AboutSection() {
   return (
-    <section id="about" className="border-b border-slate-200/80 bg-white py-16 sm:py-20 lg:py-24">
+    <section id="about" className="border-b border-slate-200/80 bg-white py-14 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-6">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Core Narrative + Tabular Metrics Strip */}
+          <div className="lg:col-span-6">
             <p className="text-sm font-semibold text-[#155799]">
               About PT DomestiQ Hub Indonesia
             </p>
@@ -11,45 +14,65 @@ export default function AboutSection() {
               className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0B2C4D] sm:text-3xl lg:text-[34px]"
               style={{ textWrap: 'balance' }}
             >
-              One Procurement Partner to Keep Your Operations Running Smoothly
+              One Procurement Partner to Keep Operations Running Smoothly
             </h2>
-          </div>
 
-          <div className="space-y-5 lg:col-span-7">
-            <p className="text-base leading-relaxed text-slate-600 sm:text-[17px]">
-              Across mid-to-large enterprises, procurement teams often lose valuable time managing
-              fragmented suppliers for each type of requirement. Office IT hardware comes from one
-              vendor, safety gear from another, while facility materials or industrial spice raw
-              materials have to be sourced separately every purchasing cycle.
-            </p>
-            <p className="text-base leading-relaxed text-slate-600 sm:text-[17px]">
+            <p className="mt-4 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+              Procurement teams lose valuable cycles coordinating fragmented suppliers—IT hardware
+              from one vendor, K3 safety gear from another, and project or spice raw materials from
+              separate traders.{' '}
               <strong className="font-semibold text-[#0B2C4D]">PT DomestiQ Hub Indonesia</strong>{' '}
-              serves as <em>One Partner</em> for <em>multi-category procurement</em>. We help
-              purchasing and operational teams simplify cross-category supply through one clear
-              coordination channel, verified legal standing, and a practical product E-Catalog built
-              for internal review.
+              consolidates multi-category sourcing through one official coordination channel,
+              verified legal standing, and an interactive B2B E-Catalog built for internal review.
             </p>
 
-            <div className="grid grid-cols-1 gap-6 border-t border-slate-200 pt-6 sm:grid-cols-2">
-              <div>
-                <h3 className="font-display text-sm font-bold text-[#0B2C4D]">
-                  Routine Supply Focus
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                  Supports recurring operational items and raw materials on predictable delivery
-                  schedules so business units stay properly stocked.
-                </p>
+            <div className="mt-8 grid grid-cols-3 divide-x divide-slate-200 border-t border-slate-200 pt-6">
+              <div className="pr-4">
+                <p className="font-mono text-2xl font-bold text-[#0B2C4D] tabular-nums">4</p>
+                <p className="mt-1 text-xs leading-snug text-slate-500">Core Supply Categories</p>
               </div>
-              <div>
-                <h3 className="font-display text-sm font-bold text-[#0B2C4D]">
-                  Project Procurement Readiness
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                  Prepares multi-category items matching exact project specifications with complete
-                  handover documentation.
-                </p>
+              <div className="px-4">
+                <p className="font-mono text-2xl font-bold text-[#0B2C4D] tabular-nums">1</p>
+                <p className="mt-1 text-xs leading-snug text-slate-500">Official Vendor Channel</p>
+              </div>
+              <div className="pl-4">
+                <p className="font-mono text-2xl font-bold text-[#0B2C4D] tabular-nums">BAST</p>
+                <p className="mt-1 text-xs leading-snug text-slate-500">Complete Handover Docs</p>
               </div>
             </div>
+          </div>
+
+          {/* Right Column: Two Equal Readiness Cards */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-6">
+            <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6">
+              <div>
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2C4D]/8 text-[#155799]">
+                  <CalendarCheck2 className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 font-display text-base font-bold text-[#0B2C4D]">
+                  Routine Supply Focus
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Supports recurring operational consumables and factory spice raw materials on
+                  predictable delivery schedules so business units stay properly stocked.
+                </p>
+              </div>
+            </article>
+
+            <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6">
+              <div>
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2C4D]/8 text-[#155799]">
+                  <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 font-display text-base font-bold text-[#0B2C4D]">
+                  Project Readiness
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Prepares multi-category items matching exact technical specifications with
+                  complete delivery notes, BAST handover certificates, and formal invoicing.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </div>

@@ -1,73 +1,80 @@
-import { ArrowRight, BookOpen, CheckCircle2, FileText, HardHat, Laptop, Leaf, PackageCheck } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, BookOpen, HardHat, Laptop, Leaf, PackageCheck, ShieldCheck } from 'lucide-react';
+import heroWarehouseImg from '../assets/images/hero_procurement_hub_1796686348995.jpg';
 import { ECATALOG_URL } from '../utils/rfq';
 
 interface HeroSectionProps {
   onConsultClick: () => void;
 }
 
-const HERO_CATEGORIES = [
+const HERO_BAR_CATEGORIES = [
   {
-    code: '01',
-    title: 'IT Equipment & Office Infrastructure',
-    subtitle: 'Enterprise laptops, servers, networking, printers & office gear',
+    title: 'IT & Office Infrastructure',
+    subtitle: 'Laptops, servers, networking & printers',
     icon: 'it' as const,
   },
   {
-    code: '02',
     title: 'Industrial Supplies & MRO',
-    subtitle: 'Safety PPE gear, maintenance tools, spare parts & plant utilities',
+    subtitle: 'PPE safety gear, tools & spare parts',
     icon: 'mro' as const,
   },
   {
-    code: '03',
-    title: 'Project Materials & Recurring Operations',
-    subtitle: 'Electrical components, facility materials & scheduled consumables',
+    title: 'Project & Recurring Ops',
+    subtitle: 'Electrical, facility & consumables',
     icon: 'project' as const,
   },
   {
-    code: '04',
-    title: 'Spices & Industrial Raw Materials',
-    subtitle: 'Dried spices & spice powders supplied for factory raw materials',
+    title: 'Spices & Raw Materials',
+    subtitle: 'Sorted dried spices & factory powders',
     icon: 'spices' as const,
   },
 ];
 
 export default function HeroSection({ onConsultClick }: HeroSectionProps) {
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
+
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-white via-white to-[#F3F6FA]"
-    >
-      <div className="mx-auto max-w-[1200px] px-6 py-12 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Core Positioning & Primary Actions */}
-          <div className="lg:col-span-7">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="hidden h-[2px] w-8 bg-[#E5B23A] sm:inline-block" aria-hidden="true" />
-              <span className="text-xs font-semibold tracking-tight text-[#155799] sm:text-sm">
-                PT DomestiQ Hub Indonesia · One Stop Procurement Partner
-              </span>
+    <section id="top" className="relative bg-white pb-8 sm:pb-12">
+      {/* Full-Bleed Dark Warehouse Photographic Hero */}
+      <div className="relative overflow-hidden bg-[#061A2E] text-white">
+        {!heroImgFailed && (
+          <img
+            src={heroWarehouseImg}
+            alt="PT DomestiQ Hub Indonesia logistics and multi-category procurement distribution hub"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            referrerPolicy="no-referrer"
+            onError={() => setHeroImgFailed(true)}
+          />
+        )}
+
+        {/* Measured Contrast Scrim keeping DQH Navy Palette & WCAG AA Legibility */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#061A2E]/94 via-[#0B2C4D]/84 to-[#061A2E]/68"
+          aria-hidden="true"
+        />
+
+        <div className="relative mx-auto max-w-[1200px] px-6 pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
+          <div className="max-w-3xl">
+            <div className="mb-5 flex items-center gap-2.5 text-xs font-semibold tracking-tight text-slate-200 sm:text-sm">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#E5B23A]" aria-hidden="true" />
+              <span>Verified Indonesian Corporate Entity · Bekasi, West Java</span>
             </div>
 
             <h1
-              className="font-display font-extrabold tracking-tight text-[#0B2C4D]"
+              className="font-display font-extrabold tracking-tight text-white"
               style={{
-                fontSize: 'clamp(2.25rem, 4.1vw, 3.65rem)',
-                lineHeight: 1.08,
+                fontSize: 'clamp(2.25rem, 4.4vw, 3.85rem)',
+                lineHeight: 1.07,
                 textWrap: 'balance',
               }}
             >
               Multi-Category Procurement. One Partner.
             </h1>
 
-            <p className="mt-5 font-display text-lg font-semibold text-[#155799] sm:text-xl">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-[17px]">
               Integrated procurement solutions for corporate operational and production needs.
-            </p>
-
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-[17px]">
-              Simplify procurement across corporate IT infrastructure, industrial &amp; MRO
-              supplies, project materials, as well as dried spices and spice powders for factory raw
-              materials through a single official partner. Streamlined coordination and dependable
+              Streamline corporate IT infrastructure, industrial MRO &amp; safety supplies, project
+              materials, and factory spice raw materials through one official partner with predictable
               delivery schedules.
             </p>
 
@@ -75,7 +82,7 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
               <button
                 type="button"
                 onClick={onConsultClick}
-                className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap shrink-0 rounded-lg bg-[#E5B23A] px-6 py-3 font-display text-sm font-bold text-[#0B2C4D] transition-colors duration-150 hover:bg-[#d8a42b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C4D]"
+                className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap shrink-0 rounded-lg bg-[#E5B23A] px-6 py-3 font-display text-sm font-bold text-[#0B2C4D] transition-colors duration-150 hover:bg-[#d8a42b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>Request a Quotation</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -85,100 +92,39 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
                 href={ECATALOG_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-[#0B2C4D]/25 bg-white px-6 py-3 font-display text-sm font-semibold text-[#0B2C4D] transition-colors duration-150 hover:border-[#0B2C4D] hover:bg-[#F3F6FA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155799]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-white/30 bg-white/95 px-6 py-3 font-display text-sm font-semibold text-[#0B2C4D] transition-colors duration-150 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B23A]"
               >
                 <BookOpen className="h-4 w-4 text-[#155799]" aria-hidden="true" />
                 <span>Open B2B E-Catalog</span>
               </a>
             </div>
           </div>
-
-          {/* Right Column: Structured Multi-Category Overview Card */}
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-              <div className="flex items-center justify-between bg-[#0B2C4D] px-6 py-4 text-white">
-                <div>
-                  <p className="font-display text-sm font-bold tracking-[0.01em]">
-                    Core Procurement Scope
-                  </p>
-                  <p className="mt-0.5 text-xs text-slate-300">
-                    Routine operations &amp; B2B project supply
-                  </p>
-                </div>
-                <span className="font-mono text-xs font-semibold whitespace-nowrap shrink-0 text-[#E5B23A] tabular-nums">
-                  4 Categories
-                </span>
-              </div>
-
-              <div className="divide-y divide-slate-200">
-                {HERO_CATEGORIES.map((item) => (
-                  <a
-                    key={item.code}
-                    href="#categories"
-                    className="group flex items-start gap-3.5 px-6 py-3.5 transition-colors hover:bg-[#F3F6FA]/70"
-                  >
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0B2C4D]/6 text-[#155799] transition-colors group-hover:bg-[#0B2C4D] group-hover:text-[#E5B23A]">
-                      {item.icon === 'it' && <Laptop className="h-4 w-4" aria-hidden="true" />}
-                      {item.icon === 'mro' && <HardHat className="h-4 w-4" aria-hidden="true" />}
-                      {item.icon === 'project' && (
-                        <PackageCheck className="h-4 w-4" aria-hidden="true" />
-                      )}
-                      {item.icon === 'spices' && <Leaf className="h-4 w-4" aria-hidden="true" />}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="font-display text-sm font-bold text-[#0B2C4D]">
-                          {item.title}
-                        </p>
-                        <span className="font-mono text-[11px] font-medium text-slate-400 tabular-nums">
-                          {item.code}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </a>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-[#F3F6FA] px-6 py-3.5">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#0B2C4D]">
-                  <FileText className="h-4 w-4 shrink-0 text-[#155799]" aria-hidden="true" />
-                  <span>Export custom PDF brochures via E-Catalog</span>
-                </div>
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E5B23A]" aria-hidden="true" />
-              </div>
-            </div>
-          </div>
         </div>
+      </div>
 
-        {/* Full-Width Key Proof Strip */}
-        <div className="mt-12 grid w-full grid-cols-1 gap-5 border-t border-slate-200 pt-7 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-slate-200">
-          <div className="sm:pr-6">
-            <p className="font-mono text-lg font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
-              4 Core Categories
-            </p>
-            <p className="mt-1 text-sm leading-snug text-slate-600">
-              IT Infrastructure, MRO, Projects &amp; Industrial Spices
-            </p>
-          </div>
-          <div className="sm:px-6">
-            <p className="font-mono text-lg font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
-              1 Official Partner
-            </p>
-            <p className="mt-1 text-sm leading-snug text-slate-600">
-              Centralized coordination from quotation to handover
-            </p>
-          </div>
-          <div className="sm:pl-6">
-            <p className="font-mono text-lg font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
-              B2B E-Catalog
-            </p>
-            <p className="mt-1 text-sm leading-snug text-slate-600">
-              Browse products &amp; export custom PDF brochures automatically
-            </p>
-          </div>
+      {/* Overlapping 4-Category Quick Strip */}
+      <div className="relative z-10 mx-auto -mt-10 max-w-[1200px] px-6 sm:-mt-12">
+        <div className="grid grid-cols-1 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          {HERO_BAR_CATEGORIES.map((item, idx) => (
+            <a
+              key={item.title}
+              href="#categories"
+              className={`group flex items-start gap-3.5 px-5 py-4 transition-colors hover:bg-[#F3F6FA] sm:px-6 sm:py-5 ${
+                idx < 2 ? 'sm:border-b sm:border-slate-200 lg:border-b-0' : ''
+              } ${idx % 2 === 1 ? 'sm:border-l sm:border-slate-200 lg:border-l-0' : ''}`}
+            >
+              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#0B2C4D]/8 text-[#155799] transition-colors group-hover:bg-[#0B2C4D] group-hover:text-[#E5B23A]">
+                {item.icon === 'it' && <Laptop className="h-4 w-4" aria-hidden="true" />}
+                {item.icon === 'mro' && <HardHat className="h-4 w-4" aria-hidden="true" />}
+                {item.icon === 'project' && <PackageCheck className="h-4 w-4" aria-hidden="true" />}
+                {item.icon === 'spices' && <Leaf className="h-4 w-4" aria-hidden="true" />}
+              </div>
+              <div className="min-w-0">
+                <p className="font-display text-sm font-bold text-[#0B2C4D]">{item.title}</p>
+                <p className="mt-0.5 text-xs leading-snug text-slate-600">{item.subtitle}</p>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
     </section>

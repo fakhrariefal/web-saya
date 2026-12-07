@@ -1,4 +1,5 @@
-import { ArrowUpRight, Check, HardHat, Laptop, Leaf, PackageCheck } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, CheckCircle2, HardHat, Laptop, Leaf, PackageCheck } from 'lucide-react';
 import { PROCUREMENT_CATEGORIES, type ProcurementCategoryItem } from '../data/companyData';
 import type { ProcurementCategoryOption } from '../utils/rfq';
 
@@ -6,12 +7,8 @@ interface CategoriesSectionProps {
   onSelectCategoryForRfq: (category: ProcurementCategoryOption) => void;
 }
 
-function renderCategoryIcon(id: ProcurementCategoryItem['id']) {
-  const props = {
-    className: 'h-6 w-6 text-[#E5B23A]',
-    strokeWidth: 1.75,
-    'aria-hidden': true as const,
-  };
+function renderFallbackIcon(id: ProcurementCategoryItem['id']) {
+  const props = { className: 'h-10 w-10 text-[#E5B23A]', 'aria-hidden': true as const };
   switch (id) {
     case 'it-office':
       return <Laptop {...props} />;
@@ -25,6 +22,11 @@ function renderCategoryIcon(id: ProcurementCategoryItem['id']) {
 }
 
 export default function CategoriesSection({ onSelectCategoryForRfq }: CategoriesSectionProps) {
+  const [cardViewById, setCardViewById] = useState<Record<string, 'scope' | 'benefit'>>({});
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const getActiveView = (id: string) => cardViewById[id] ?? 'scope';
+
   return (
     <section id="categories" className="bg-[#F3F6FA] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[1200px] px-6">
@@ -37,71 +39,144 @@ export default function CategoriesSection({ onSelectCategoryForRfq }: Categories
               className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0B2C4D] sm:text-3xl lg:text-[34px]"
               style={{ textWrap: 'balance' }}
             >
-              Four Core Categories Built for Corporate Operations &amp; Production
+              Four Core Categories Built for Operations &amp; Production
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-slate-600">
-            Every supply category is structured so companies receive goods and raw materials to exact
-            work specifications, on time, and backed by orderly documentation.
+            Every supply category is structured so teams receive goods and factory raw materials to
+            exact specifications, on time, and backed by orderly documentation.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
-          {PROCUREMENT_CATEGORIES.map((category) => (
-            <article
-              key={category.id}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-7 transition-colors duration-150 hover:border-[#155799]/40"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-slate-100 pb-5">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#0B2C4D]">
-                    {renderCategoryIcon(category.id)}
+        {/* 2x2 Photo-Backed Category Grid */}
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+          {PROCUREMENT_CATEGORIES.map((category) => {
+            const activeView = getActiveView(category.id);
+            const imgFailed = Boolean(failedImages[category.id]);
+
+            return (
+              <article
+                key={category.id}
+                className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-150 hover:border-[#155799]/40"
+              >
+                <div>
+                  {/* 16:9 Product Photography Header with Zero-Broken-Image Fallback */}
+                  <div className="relative h-52 w-full overflow-hidden bg-[#0B2C4D] sm:h-56">
+                    {!imgFailed ? (
+                      <img
+                        src={category.imageUrl}
+                        alt={category.imageAlt}
+                        className="h-full w-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedImages((prev) => ({ ...prev, [category.id]: true }))
+                        }
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#061A2E] to-[#0B2C4D] px-6 text-center">
+                        {renderFallbackIcon(category.id)}
+                        <span className="font-display text-sm font-semibold text-white">
+                          {category.title}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                  <span className="font-mono text-xs font-semibold text-[#155799] tabular-nums">
-                    Category {category.code}
-                  </span>
+
+                  {/* Card Body */}
+                  <div className="p-6 sm:p-7">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-display text-lg font-bold tracking-tight text-[#0B2C4D] sm:text-xl">
+                        {category.title}
+                      </h3>
+                      <span className="shrink-0 pt-1 font-mono text-xs font-semibold text-[#155799] tabular-nums">
+                        {category.code}
+                      </span>
+                    </div>
+
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                      {category.benefitHeadline}
+                    </p>
+
+                    {/* Functional Segmented Switch: Scope & Items vs Client Benefit */}
+                    <div
+                      role="tablist"
+                      aria-label={`${category.title} details`}
+                      className="mt-4 inline-flex items-center gap-1 rounded-lg bg-[#F3F6FA] p-1"
+                    >
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeView === 'scope'}
+                        onClick={() =>
+                          setCardViewById((prev) => ({ ...prev, [category.id]: 'scope' }))
+                        }
+                        className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                          activeView === 'scope'
+                            ? 'bg-white text-[#0B2C4D] shadow-xs'
+                            : 'text-slate-600 hover:text-[#0B2C4D]'
+                        }`}
+                      >
+                        Scope &amp; Items
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeView === 'benefit'}
+                        onClick={() =>
+                          setCardViewById((prev) => ({ ...prev, [category.id]: 'benefit' }))
+                        }
+                        className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                          activeView === 'benefit'
+                            ? 'bg-white text-[#0B2C4D] shadow-xs'
+                            : 'text-slate-600 hover:text-[#0B2C4D]'
+                        }`}
+                      >
+                        Client Benefit
+                      </button>
+                    </div>
+
+                    {activeView === 'scope' ? (
+                      <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
+                        {category.itemsCovered.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-xs leading-relaxed text-[#0B2C4D] sm:text-[13px]"
+                          >
+                            <CheckCircle2
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#155799]"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div className="mt-4 rounded-lg border border-slate-200/80 bg-[#F3F6FA]/70 p-4">
+                        <p className="text-sm leading-relaxed text-[#0B2C4D]">
+                          {category.clientOutcome}
+                        </p>
+                        <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                          {category.description}
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
-                <h3 className="mt-6 font-display text-xl font-bold tracking-tight text-[#0B2C4D]">
-                  {category.title}
-                </h3>
-
-                <p className="mt-2 text-sm font-semibold leading-snug text-[#155799]">
-                  {category.benefitHeadline}
-                </p>
-
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  {category.description}
-                </p>
-
-                <ul className="mt-6 space-y-2.5 border-t border-slate-100 pt-5">
-                  {category.itemsCovered.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#0B2C4D]">
-                      <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#E5B23A]"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-7 border-t border-slate-100 pt-5">
-                <p className="text-xs leading-relaxed text-slate-500">
-                  {category.clientOutcome}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onSelectCategoryForRfq(category.rfqCategory)}
-                  className="mt-4 inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0B2C4D] px-4 py-2.5 font-display text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#155799] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C4D]"
-                >
-                  <span>Request Quote for This Category</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#E5B23A]" aria-hidden="true" />
-                </button>
-              </div>
-            </article>
-          ))}
+                {/* Card Footer Link Action */}
+                <div className="border-t border-slate-100 px-6 py-4 sm:px-7">
+                  <button
+                    type="button"
+                    onClick={() => onSelectCategoryForRfq(category.rfqCategory)}
+                    className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap font-display text-sm font-bold text-[#155799] transition-colors hover:text-[#0B2C4D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#155799]"
+                  >
+                    <span>{category.shortActionLabel}</span>
+                    <ArrowRight className="h-4 w-4 text-[#E5B23A]" aria-hidden="true" />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

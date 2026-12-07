@@ -15,54 +15,59 @@ export default function Footer() {
   const [logoError, setLogoError] = useState(false);
 
   return (
-    <footer className="border-t border-[#E2E8F0] bg-white">
+    <footer className="border-t border-slate-200 bg-[#F3F6FA]">
       <div className="mx-auto max-w-[1200px] px-6 py-10">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <a
-            href="#top"
-            className="inline-flex shrink-0 items-center"
-            aria-label="Back to top — PT DomestiQ Hub Indonesia"
-          >
-            {!logoError ? (
-              <img
-                src={`${import.meta.env.BASE_URL}assets/aistudio/Screenshot_2026-11-23_103501_21c89ab0.png`}
-                alt="DQH — PT DomestiQ Hub Indonesia"
-                className="h-9 w-auto object-contain"
-                referrerPolicy="no-referrer"
-                onError={() => setLogoError(true)}
-              />
-            ) : (
-              <span className="font-display text-base font-extrabold text-[#0B2C4D]">
-                DQH — PT DomestiQ Hub Indonesia
-              </span>
-            )}
-          </a>
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+          {/* Left: Official DQH Logo + Tagline */}
+          <div className="md:col-span-4">
+            <a
+              href="#top"
+              className="inline-flex shrink-0 items-center"
+              aria-label="Back to top — PT DomestiQ Hub Indonesia"
+            >
+              {!logoError ? (
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/Screenshot_2026-11-23_103501_21c89ab0.png`}
+                  alt="DQH — PT DomestiQ Hub Indonesia"
+                  className="h-8 w-auto object-contain"
+                  referrerPolicy="no-referrer"
+                  onError={() => setLogoError(true)}
+                />
+              ) : (
+                <span className="font-display text-base font-extrabold text-[#0B2C4D]">
+                  DQH — PT DomestiQ Hub Indonesia
+                </span>
+              )}
+            </a>
+            <p className="mt-2.5 text-xs leading-relaxed text-slate-500">
+              Multi-Category Procurement. One Partner. · www.domestiqhub.com
+            </p>
+          </div>
 
-          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          {/* Center: Clean Footer Nav Links */}
+          <nav
+            aria-label="Footer Navigation"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 md:col-span-5 md:justify-center"
+          >
             {FOOTER_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="whitespace-nowrap text-sm font-medium text-slate-600 transition-colors hover:text-[#0B2C4D]"
+                className="whitespace-nowrap text-xs font-medium text-slate-600 transition-colors hover:text-[#0B2C4D] sm:text-sm"
               >
                 {link.label}
               </a>
             ))}
           </nav>
-        </div>
 
-        <div className="mt-8 flex flex-col justify-between gap-3 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>© 2026 PT DomestiQ Hub Indonesia. All Rights Reserved.</p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span>Multi-Category Procurement. One Partner. · www.domestiqhub.com</span>
-            <span aria-hidden="true" className="hidden text-slate-300 sm:inline">
-              ·
-            </span>
+          {/* Right: Copyright + E-Catalog Action */}
+          <div className="flex flex-col items-start gap-1.5 text-xs text-slate-500 md:col-span-3 md:items-end md:text-right">
+            <p>© 2026 PT DomestiQ Hub Indonesia. All Rights Reserved.</p>
             <a
               href={ECATALOG_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 font-medium text-[#155799] transition-colors hover:text-[#0B2C4D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#155799]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 font-semibold text-[#155799] transition-colors hover:text-[#0B2C4D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#155799]"
             >
               <span>Open B2B E-Catalog</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

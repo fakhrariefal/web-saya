@@ -39,11 +39,18 @@ export default function App() {
         <CatalogSection />
         <WhyChooseSection />
         <WorkflowSection />
-        <LegalitySection />
-        <InquirySection
-          selectedCategory={selectedCategory}
-          onCategoryChange={setSelectedCategory}
-        />
+
+        <section className="bg-white py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto max-w-[1200px] px-6">
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+              <LegalitySection />
+              <InquirySection
+                selectedCategory={selectedCategory}
+                onCategoryChange={setSelectedCategory}
+              />
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />
