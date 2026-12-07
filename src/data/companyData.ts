@@ -1,115 +1,182 @@
-import type { ServiceOption } from '../utils/rfq';
+import type { ProcurementCategoryOption } from '../utils/rfq';
 
-export interface SupplierCategory {
+export interface ProcurementCategoryItem {
+  id: 'it-office' | 'industrial-mro' | 'project-recurring';
+  code: string;
   title: string;
-  detail: string;
+  rfqCategory: ProcurementCategoryOption;
+  benefitHeadline: string;
+  description: string;
+  itemsCovered: string[];
+  clientOutcome: string;
 }
 
-export const SUPPLIER_CATEGORIES: SupplierCategory[] = [
+export const PROCUREMENT_CATEGORIES: ProcurementCategoryItem[] = [
   {
+    id: 'it-office',
+    code: '01',
     title: 'IT Equipment & Office Infrastructure',
-    detail: 'Enterprise laptops, servers, networking hardware, multifunction printers, and workplace equipment.',
+    rfqCategory: 'IT Equipment & Office Infrastructure',
+    benefitHeadline: 'Menjaga produktivitas tim kerja dan kesiapan infrastruktur kantor tanpa jeda.',
+    description:
+      'Kami menyediakan perangkat kerja dan infrastruktur perkantoran yang siap pakai sesuai standar spesifikasi divisi IT serta pengadaan perusahaan Anda.',
+    itemsCovered: [
+      'Laptop enterprise & workstation operasional',
+      'Server kantor & perangkat jaringan (networking)',
+      'Printer multifunction & perangkat rapat',
+      'Peralatan kantor dan perlengkapan ruang kerja',
+    ],
+    clientOutcome: 'Manfaat: Spesifikasi seragam, proses pengadaan lebih cepat, dan siap langsung digunakan tim.',
   },
   {
+    id: 'industrial-mro',
+    code: '02',
     title: 'Industrial Supplies & MRO',
-    detail: 'Personal protective equipment (PPE), technical maintenance tools, operational spare parts, and plant utilities.',
+    rfqCategory: 'Industrial Supplies & MRO',
+    benefitHeadline: 'Menjaga keselamatan kerja serta kelancaran pemeliharaan fasilitas produksi.',
+    description:
+      'Kebutuhan pemeliharaan rutin (Maintenance, Repair, and Operations) maupun keselamatan lapangan tersedia dalam satu alur pemesanan yang terukur.',
+    itemsCovered: [
+      'Alat Pelindung Diri (APD / PPE) sesuai standar K3',
+      'Tools maintenance & perkakas teknisi lapangan',
+      'Spare parts operasional mesin dan fasilitas',
+      'Perlengkapan utilities pabrik dan area gudang',
+    ],
+    clientOutcome: 'Manfaat: Mengurangi risiko terhentinya operasional akibat keterlambatan suku cadang atau alat keselamatan.',
   },
   {
+    id: 'project-recurring',
+    code: '03',
     title: 'Project Materials & Recurring Operations',
-    detail: 'Electrical components, building facility supplies, and scheduled contracts for recurring operational consumables.',
+    rfqCategory: 'Project Materials & Recurring Operations',
+    benefitHeadline: 'Memastikan jadwal proyek dan pasokan harian perusahaan terpenuhi tepat waktu.',
+    description:
+      'Mendukung kebutuhan material untuk pengerjaan proyek maupun suplai barang habis pakai yang dibutuhkan secara berkala oleh unit bisnis Anda.',
+    itemsCovered: [
+      'Komponen listrik dan perlengkapan panel fasilitas',
+      'Material pendukung renovasi serta fasilitas gedung',
+      'Barang habis pakai operasional harian & berkala',
+      'Pengiriman terjadwal sesuai kebutuhan multi-divisi',
+    ],
+    clientOutcome: 'Manfaat: Pengadaan berulang lebih teratur tanpa perlu membuka proses pencarian vendor baru setiap bulan.',
   },
 ];
 
-export interface ErpModuleItem {
-  id: string;
-  name: string;
-  focus: string;
-  impact: string;
+export interface CatalogStepItem {
+  id: 'browse' | 'select' | 'export';
+  stepNumber: string;
+  title: string;
+  shortLabel: string;
+  description: string;
+  practicalOutcome: string;
+  sampleItems: string[];
 }
 
-export const ERP_MODULES: ErpModuleItem[] = [
+export const ECATALOG_STEPS: CatalogStepItem[] = [
   {
-    id: 'procurement',
-    name: 'Procurement',
-    focus: 'Centralizes purchase requisitions (PR), vendor quote comparisons, and tiered Purchase Order approvals.',
-    impact: 'Eliminates manual purchasing bottlenecks and maintains a complete audit trail.',
+    id: 'browse',
+    stepNumber: 'Langkah 01',
+    title: 'Telusuri Produk Berdasarkan Kategori',
+    shortLabel: 'Telusuri Kategori',
+    description:
+      'Buka katalog interaktif kami dan filter pilihan barang berdasarkan kategori IT Equipment, Industrial Supplies & MRO, atau Project Materials sesuai divisi yang membutuhkan.',
+    practicalOutcome: 'Tim pengadaan tidak perlu menunggu daftar harga statis hanya untuk melihat ketersediaan kategori barang.',
+    sampleItems: [
+      'IT Equipment & Office Infrastructure',
+      'Industrial Supplies & MRO',
+      'Project Materials & Recurring Operations',
+    ],
   },
   {
-    id: 'inventory',
-    name: 'Inventory',
-    focus: 'Real-time multi-location stock balance visibility complete with automated reorder thresholds.',
-    impact: 'Prevents inventory discrepancies and mitigates stockout risks for critical items.',
+    id: 'select',
+    stepNumber: 'Langkah 02',
+    title: 'Pilih Item Sesuai Spesifikasi Kebutuhan',
+    shortLabel: 'Pilih Item',
+    description:
+      'Tinjau spesifikasi ringkas tiap produk dan tandai daftar item yang sesuai dengan kebutuhan proyek atau operasional rutin perusahaan Anda.',
+    practicalOutcome: 'Meminimalkan salah spesifikasi antara divisi pengguna (user), tim purchasing, dan vendor.',
+    sampleItems: [
+      'Laptop Enterprise 14" / 16" Bisnis',
+      'Paket APD Lapangan Standar Proyek',
+      'Komponen Panel & Material Utilitas Fasilitas',
+    ],
   },
   {
-    id: 'warehouse',
-    name: 'Warehouse',
-    focus: 'Manages inbound receiving, bin allocation, and digitally verified outbound dispatch workflows.',
-    impact: 'Accelerates warehouse handover speed with verified physical stock accuracy.',
-  },
-  {
-    id: 'sales',
-    name: 'Sales',
-    focus: 'Streamlines B2B quotations, recurring supply contracts, and real-time order fulfillment tracking.',
-    impact: 'Keeps client delivery SLA commitments transparent and consistently on schedule.',
-  },
-  {
-    id: 'finance',
-    name: 'Finance',
-    focus: 'Connects POs, handover certificates, commercial invoices, tax invoices, and payment reconciliation.',
-    impact: 'Shortens billing cycles without repetitive manual re-entry across departments.',
+    id: 'export',
+    stepNumber: 'Langkah 03',
+    title: 'Ekspor Brosur PDF Custom Secara Otomatis',
+    shortLabel: 'Ekspor PDF Custom',
+    description:
+      'Unduh rangkuman produk pilihan dalam format brosur PDF siap pakai. Dokumen ini dapat langsung dilampirkan untuk persetujuan manajemen atau dikirimkan kembali sebagai acuan penawaran harga.',
+    practicalOutcome: 'Mempercepat proses review internal dan permintaan quotation resmi ke tim PT DomestiQ Hub Indonesia.',
+    sampleItems: [
+      'Ringkasan item terpilih dalam 1 file PDF rapi',
+      'Siap dibagikan ke tim keuangan atau direksi',
+      'Menjadi acuan langsung saat Request Quotation',
+    ],
   },
 ];
 
-export interface BentoValueItem {
+export interface WhyChooseReason {
   id: string;
   number: string;
   title: string;
   description: string;
-  metricContext: string;
-  iconName: 'database' | 'clock' | 'layers' | 'shield';
+  benefitNote: string;
+  iconName: 'handshake' | 'message' | 'bookopen' | 'repeat' | 'shield';
   spanClass: string;
 }
 
-export const VALUE_PROPOSITIONS: BentoValueItem[] = [
+export const WHY_CHOOSE_REASONS: WhyChooseReason[] = [
   {
-    id: 'data-driven',
+    id: 'one-partner',
     number: '01',
-    title: 'Data-Driven Procurement',
+    title: 'One Partner untuk Banyak Kategori',
     description:
-      'Every order and distribution cycle is backed by structured system records that remain clean, traceable, and audit-ready for management review.',
-    metricContext: 'End-to-end digital audit trail from PO to official handover',
-    iconName: 'database',
-    spanClass: 'lg:col-span-7',
+      'Dari perangkat IT kantor, perlengkapan K3 & MRO, hingga material proyek, seluruh pengadaan dapat dikonsolidasikan melalui satu mitra yang sama.',
+    benefitNote: 'Mengurangi jumlah vendor yang harus dikelola tim purchasing',
+    iconName: 'handshake',
+    spanClass: 'lg:col-span-6',
   },
   {
-    id: 'cost-time',
+    id: 'easy-coordination',
     number: '02',
-    title: 'Cost & Time Efficiency',
+    title: 'Koordinasi Singkat & Satu Pintu',
     description:
-      'Cut procurement bureaucracy by working with a single integrated partner for both physical goods supply and operational control systems.',
-    metricContext: 'Vendor consolidation under one coordinated gateway',
-    iconName: 'clock',
-    spanClass: 'lg:col-span-5',
+      'Anda berkomunikasi dengan satu tim yang bertanggung jawab penuh dari tahap penawaran, pengecekan spesifikasi, hingga barang diterima di lokasi.',
+    benefitNote: 'Proses follow-up lebih jelas dan hemat waktu tim internal',
+    iconName: 'message',
+    spanClass: 'lg:col-span-6',
   },
   {
-    id: 'scalability',
+    id: 'ecatalog-support',
     number: '03',
-    title: 'Flexible Scalability',
+    title: 'Dukungan E-Katalog & Brosur PDF Custom',
     description:
-      'Built to serve growing SMEs as well as large-scale corporate supply contracts and multi-site ERP rollouts.',
-    metricContext: 'Adaptable from ad-hoc orders to annual supply contracts',
-    iconName: 'layers',
-    spanClass: 'lg:col-span-5',
+      'Akses E-Katalog Interaktif B2B membantu tim Anda menelusuri kategori produk, memilih item relevan, dan mengunduh brosur PDF custom untuk persetujuan internal.',
+    benefitNote: 'Mempercepat penyusunan daftar kebutuhan sebelum RFQ resmi',
+    iconName: 'bookopen',
+    spanClass: 'lg:col-span-4',
   },
   {
-    id: 'compliance',
+    id: 'routine-project',
     number: '04',
-    title: 'Full Compliance & Administration',
+    title: 'Fleksibel untuk Rutin maupun Proyek',
     description:
-      'Ready to support enterprise vendor registration, official tax invoice issuance, and accountable B2B handover documentation.',
-    metricContext: 'Registered legal entity & complete B2B documentation',
+      'Siap melayani pengadaan berulang dengan jadwal pasokan teratur maupun pengadaan berbasis proyek dengan kebutuhan item yang beragam.',
+    benefitNote: 'Menyesuaikan ritme operasional dan target waktu di lapangan',
+    iconName: 'repeat',
+    spanClass: 'lg:col-span-4',
+  },
+  {
+    id: 'b2b-compliance',
+    number: '05',
+    title: 'Legalitas Jelas & Administrasi Tertib',
+    description:
+      'Berbadan hukum resmi dengan dokumen legalitas lengkap, surat jalan, berita acara serah terima, dan kelengkapan administrasi standar korporat.',
+    benefitNote: 'Mempermudah proses registrasi vendor dan verifikasi keuangan',
     iconName: 'shield',
-    spanClass: 'lg:col-span-7',
+    spanClass: 'lg:col-span-4',
   },
 ];
 
@@ -123,49 +190,45 @@ export interface WorkflowStage {
 export const WORKFLOW_STAGES: WorkflowStage[] = [
   {
     step: '01',
-    title: 'Inquiry & Specifications (RFQ)',
+    title: 'Permintaan Penawaran (Request)',
     description:
-      'Submit your procurement item list or your company ERP implementation scope to our commercial team.',
-    deliverable: 'Deliverable: Technical specification checklist & workflow mapping.',
+      'Sampaikan daftar kebutuhan barang, spesifikasi, atau pilihan item dari E-Katalog kepada tim kami melalui WhatsApp maupun email bisnis.',
+    deliverable: 'Keluaran: Konfirmasi spesifikasi & cakupan kebutuhan',
   },
   {
     step: '02',
-    title: 'Proposal & Planning',
+    title: 'Penawaran Harga & Jadwal Pasokan',
     description:
-      'Our team prepares a transparent commercial quotation along with a delivery schedule or measurable implementation timeline.',
-    deliverable: 'Deliverable: Formal quotation, budget plan, & SLA commitment.',
+      'Kami menyusun penawaran harga yang jelas beserta informasi ketersediaan barang dan estimasi waktu pengiriman ke lokasi Anda.',
+    deliverable: 'Keluaran: Dokumen quotation resmi & estimasi pengiriman',
   },
   {
     step: '03',
-    title: 'Execution & System Control',
+    title: 'Persiapan Barang & Pemeriksaan Mutu',
     description:
-      'Procurement and stock operations are executed under strict quality control with regular status synchronization.',
-    deliverable: 'Deliverable: Goods QC inspection / verified ERP module setup.',
+      'Setelah Purchase Order diterbitkan, kami menyiapkan barang sesuai spesifikasi yang disepakati dan memeriksa kondisi fisik sebelum pengiriman.',
+    deliverable: 'Keluaran: Kesiapan barang terverifikasi sesuai PO',
   },
   {
     step: '04',
-    title: 'Handover & Ongoing Support',
+    title: 'Pengiriman & Penyerahan Dokumen',
     description:
-      'On-time delivery accompanied by official handover records, complete tax invoices, and continuous post-delivery support.',
-    deliverable: 'Deliverable: Official handover report (BAST), tax invoice, & after-sales support.',
+      'Barang dikirim tepat waktu ke alamat kantor, gudang, atau proyek Anda disertai surat jalan, berita acara serah terima, dan dokumen tagihan lengkap.',
+    deliverable: 'Keluaran: Barang diterima + BAST & dokumen penagihan resmi',
   },
 ];
 
 export const LEGALITY_RECORDS = [
-  { label: 'Company Name', value: 'PT DomestiQ Hub Indonesia', copyable: false },
-  { label: 'Legal Entity Form', value: 'Perseroan Perorangan (Individual LLC)', copyable: false },
-  { label: 'Ministry Decree (SK Kemenkumham RI)', value: 'AHU-A125536.AH.01.30.Tahun 2026', copyable: true },
-  { label: 'Date of Establishment', value: '25 September 2026', copyable: false },
-  { label: 'Tax Identification Number (NPWP)', value: '1000 0000 1134 7794', copyable: true },
+  { label: 'Nama Perusahaan', value: 'PT DomestiQ Hub Indonesia', copyable: false },
+  { label: 'Website Resmi', value: 'www.domestiqhub.com', copyable: false },
+  { label: 'Bentuk Badan Usaha', value: 'Perseroan Perorangan', copyable: false },
+  { label: 'SK Kemenkumham RI', value: 'AHU-A125536.AH.01.30.Tahun 2026', copyable: true },
+  { label: 'Tanggal Pendirian', value: '25 September 2026', copyable: false },
+  { label: 'Nomor Pokok Wajib Pajak (NPWP)', value: '1000 0000 1134 7794', copyable: true },
   {
-    label: 'Registered Address',
+    label: 'Alamat Terdaftar',
     value:
       'Perumahan The Magnolia Grande Blok B03 No.20 RT.001/008, Desa Karang Rahayu, Kec. Karang Bahagia, Kab. Bekasi, Jawa Barat 17535',
     copyable: false,
   },
 ] as const;
-
-export const PILLAR_SERVICE_MAP: Record<'supplier' | 'erp', ServiceOption> = {
-  supplier: 'General Supplier / Procurement',
-  erp: 'ERP System Implementation',
-};

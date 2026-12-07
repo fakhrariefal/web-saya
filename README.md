@@ -1,6 +1,6 @@
 # PT DomestiQ Hub Indonesia — Corporate Website
 
-Official B2B Company Profile website for **PT DomestiQ Hub Indonesia** (General Supplier & Integrated ERP Solutions).
+Official B2B Company Profile website for **PT DomestiQ Hub Indonesia** — *Multi-Category Procurement. One Partner.* (Solusi pengadaan terintegrasi untuk kebutuhan operasional perusahaan).
 
 ## Cara Deploy Otomatis ke GitHub Pages (Dari File ZIP)
 

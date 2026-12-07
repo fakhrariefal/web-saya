@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { ECATALOG_URL } from '../utils/rfq';
 
 const FOOTER_LINKS = [
-  { label: 'Business Solutions', href: '#solusi-bisnis' },
-  { label: 'ERP Ecosystem', href: '#ekosistem-erp' },
-  { label: 'How It Works', href: '#cara-kerja' },
-  { label: 'Legal Compliance', href: '#legalitas' },
-  { label: 'Request Quote', href: '#penawaran' },
+  { label: 'Tentang Kami', href: '#tentang-kami' },
+  { label: 'Kategori Pengadaan', href: '#kategori' },
+  { label: 'E-Katalog', href: '#e-katalog' },
+  { label: 'Cara Kerja', href: '#cara-kerja' },
+  { label: 'Legalitas', href: '#legalitas' },
+  { label: 'Ajukan Penawaran', href: '#kontak' },
 ];
-
-const INTERNAL_SYSTEM_URL = 'https://gen-lang-client-0621052252.web.app/';
 
 export default function Footer() {
   const [logoError, setLogoError] = useState(false);
@@ -21,7 +21,7 @@ export default function Footer() {
           <a
             href="#top"
             className="inline-flex shrink-0 items-center"
-            aria-label="Back to top — PT DomestiQ Hub Indonesia"
+            aria-label="Kembali ke atas — PT DomestiQ Hub Indonesia"
           >
             {!logoError ? (
               <img
@@ -38,7 +38,7 @@ export default function Footer() {
             )}
           </a>
 
-          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <nav aria-label="Navigasi Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {FOOTER_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -54,17 +54,17 @@ export default function Footer() {
         <div className="mt-8 flex flex-col justify-between gap-3 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>© 2026 PT DomestiQ Hub Indonesia. All Rights Reserved.</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span>General Supplier &amp; Integrated ERP Solutions · Bekasi Regency, West Java</span>
+            <span>Multi-Category Procurement. One Partner. · www.domestiqhub.com</span>
             <span aria-hidden="true" className="hidden text-slate-300 sm:inline">
               ·
             </span>
             <a
-              href={INTERNAL_SYSTEM_URL}
+              href={ECATALOG_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 font-medium text-[#155799] transition-colors hover:text-[#0B2C4D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#155799]"
             >
-              <span>Internal System</span>
+              <span>Buka E-Katalog B2B</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>

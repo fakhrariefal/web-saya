@@ -1,28 +1,30 @@
 import { useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import PillarsSection from './components/PillarsSection';
-import ValueBentoSection from './components/ValueBentoSection';
+import AboutSection from './components/AboutSection';
+import CategoriesSection from './components/CategoriesSection';
+import CatalogSection from './components/CatalogSection';
+import WhyChooseSection from './components/WhyChooseSection';
 import WorkflowSection from './components/WorkflowSection';
 import LegalitySection from './components/LegalitySection';
 import InquirySection from './components/InquirySection';
 import Footer from './components/Footer';
-import type { ServiceOption } from './utils/rfq';
+import type { ProcurementCategoryOption } from './utils/rfq';
 
 export default function App() {
-  const [selectedService, setSelectedService] = useState<ServiceOption>(
-    'General Supplier / Procurement'
+  const [selectedCategory, setSelectedCategory] = useState<ProcurementCategoryOption>(
+    'Pengadaan Multi-Kategori (Gabungan)'
   );
 
   const scrollToInquiry = () => {
-    const target = document.getElementById('penawaran');
+    const target = document.getElementById('kontak');
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const handleSelectServiceForRfq = (service: ServiceOption) => {
-    setSelectedService(service);
+  const handleSelectCategoryForRfq = (category: ProcurementCategoryOption) => {
+    setSelectedCategory(category);
     scrollToInquiry();
   };
 
@@ -32,13 +34,15 @@ export default function App() {
 
       <main>
         <HeroSection onConsultClick={scrollToInquiry} />
-        <PillarsSection onSelectServiceForRfq={handleSelectServiceForRfq} />
-        <ValueBentoSection />
+        <AboutSection />
+        <CategoriesSection onSelectCategoryForRfq={handleSelectCategoryForRfq} />
+        <CatalogSection />
+        <WhyChooseSection />
         <WorkflowSection />
         <LegalitySection />
         <InquirySection
-          selectedService={selectedService}
-          onServiceChange={setSelectedService}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
         />
       </main>
 

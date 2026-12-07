@@ -8,7 +8,7 @@ import {
 } from './rfq';
 
 test('isValidBusinessContact accepts valid emails and Indonesian phone numbers', () => {
-  assert.equal(isValidBusinessContact('budi.santoso@industri.co.id'), true);
+  assert.equal(isValidBusinessContact('procurement@manufaktur.co.id'), true);
   assert.equal(isValidBusinessContact('+62 857-0637-5004'), true);
   assert.equal(isValidBusinessContact('081234567890'), true);
   assert.equal(isValidBusinessContact('12345'), false);
@@ -19,9 +19,9 @@ test('isValidBusinessContact accepts valid emails and Indonesian phone numbers',
 test('validateRfqInput catches missing or invalid fields without fallback bypass', () => {
   const invalid = validateRfqInput({
     picAndCompany: 'Ab',
-    contact: 'invalid-contact',
-    serviceType: 'General Supplier / Procurement',
-    summary: 'Need',
+    contact: 'kontak-salah',
+    category: 'IT Equipment & Office Infrastructure',
+    summary: 'Butuh',
   });
 
   assert.equal(invalid.isValid, false);
@@ -32,27 +32,27 @@ test('validateRfqInput catches missing or invalid fields without fallback bypass
   const valid = validateRfqInput({
     picAndCompany: 'Rina Kusuma — PT Nusantara Logistik',
     contact: 'rina@nusantaralogistik.co.id',
-    serviceType: 'Both (Procurement + ERP)',
-    summary: 'Procurement of 40 operational laptops and warehouse inventory ERP integration.',
+    category: 'Industrial Supplies & MRO',
+    summary: 'Pengadaan 150 set helm safety, rompi reflektif, dan perkakas pemeliharaan gudang.',
   });
 
   assert.equal(valid.isValid, true);
   assert.deepEqual(valid.errors, {});
 });
 
-test('buildWhatsAppRfqUrl encodes official number and structured RFQ payload', () => {
+test('buildWhatsAppRfqUrl encodes official number and structured procurement RFQ payload', () => {
   const url = buildWhatsAppRfqUrl({
     picAndCompany: 'Andi Wijaya — PT Baja Mandiri',
     contact: '081299887766',
-    serviceType: 'ERP System Implementation',
-    summary: 'Migration from manual stock spreadsheets to ERP across 3 warehouse branches.',
+    category: 'Project Materials & Recurring Operations',
+    summary: 'Pasokan panel kelistrikan dan perlengkapan fasilitas pabrik untuk kontrak kuartal ini.',
   });
 
   assert.ok(url.startsWith('https://wa.me/6285706375004?text='));
   const decoded = decodeURIComponent(url.split('?text=')[1]);
   assert.match(decoded, /Andi Wijaya — PT Baja Mandiri/);
-  assert.match(decoded, /ERP System Implementation/);
-  assert.match(decoded, /Migration from manual stock spreadsheets/);
+  assert.match(decoded, /Project Materials & Recurring Operations/);
+  assert.match(decoded, /Pasokan panel kelistrikan/);
 });
 
 test('formatRfqReferenceId formats deterministic DQH reference string', () => {

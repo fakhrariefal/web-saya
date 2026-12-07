@@ -1,8 +1,30 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, FileText, HardHat, Laptop, PackageCheck } from 'lucide-react';
+import { ECATALOG_URL } from '../utils/rfq';
 
 interface HeroSectionProps {
   onConsultClick: () => void;
 }
+
+const HERO_CATEGORIES = [
+  {
+    code: '01',
+    title: 'IT Equipment & Office Infrastructure',
+    subtitle: 'Laptop enterprise, server, networking, printer & perangkat kantor',
+    icon: 'it' as const,
+  },
+  {
+    code: '02',
+    title: 'Industrial Supplies & MRO',
+    subtitle: 'APD / PPE K3, tools maintenance, spare parts & utilities pabrik',
+    icon: 'mro' as const,
+  },
+  {
+    code: '03',
+    title: 'Project Materials & Recurring Operations',
+    subtitle: 'Komponen listrik, material fasilitas & pasokan operasional berkala',
+    icon: 'project' as const,
+  },
+];
 
 export default function HeroSection({ onConsultClick }: HeroSectionProps) {
   return (
@@ -10,75 +32,144 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
       id="top"
       className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-white via-white to-[#F3F6FA]"
     >
-      <div className="mx-auto max-w-[1200px] px-6 py-16 sm:py-24 lg:py-28">
-        <div className="max-w-4xl">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="h-[2px] w-8 bg-[#E5B23A]" aria-hidden="true" />
-            <span className="text-sm font-semibold tracking-tight text-[#155799]">
-              General Supplier &amp; Integrated ERP Solutions
-            </span>
+      <div className="mx-auto max-w-[1200px] px-6 py-12 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Core Positioning & Primary Actions */}
+          <div className="lg:col-span-7">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="hidden h-[2px] w-8 bg-[#E5B23A] sm:inline-block" aria-hidden="true" />
+              <span className="text-xs font-semibold tracking-tight text-[#155799] sm:text-sm">
+                PT DomestiQ Hub Indonesia · One Stop Procurement Partner
+              </span>
+            </div>
+
+            <h1
+              className="font-display font-extrabold tracking-tight text-[#0B2C4D]"
+              style={{
+                fontSize: 'clamp(2.25rem, 4.1vw, 3.65rem)',
+                lineHeight: 1.08,
+                textWrap: 'balance',
+              }}
+            >
+              Multi-Category Procurement. One Partner.
+            </h1>
+
+            <p className="mt-5 font-display text-lg font-semibold text-[#155799] sm:text-xl">
+              Solusi pengadaan terintegrasi untuk kebutuhan operasional perusahaan.
+            </p>
+
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-[17px]">
+              Sederhanakan pengadaan perangkat IT kantor, suplai industri &amp; MRO, hingga material
+              proyek perusahaan Anda melalui satu mitra resmi. Lebih ringkas dalam koordinasi,
+              terukur dalam jadwal pasokan, dan siap mendukung kebutuhan rutin maupun berbasis proyek.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={onConsultClick}
+                className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap shrink-0 rounded-lg bg-[#E5B23A] px-6 py-3 font-display text-sm font-bold text-[#0B2C4D] transition-colors duration-150 hover:bg-[#d8a42b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C4D]"
+              >
+                <span>Ajukan Permintaan Penawaran</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+
+              <a
+                href={ECATALOG_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-[#0B2C4D]/25 bg-white px-6 py-3 font-display text-sm font-semibold text-[#0B2C4D] transition-colors duration-150 hover:border-[#0B2C4D] hover:bg-[#F3F6FA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155799]"
+              >
+                <BookOpen className="h-4 w-4 text-[#155799]" aria-hidden="true" />
+                <span>Buka E-Katalog B2B</span>
+              </a>
+            </div>
           </div>
 
-          <h1
-            className="font-display font-extrabold tracking-tight text-[#0B2C4D]"
-            style={{
-              fontSize: 'clamp(2.25rem, 4.1vw, 3.65rem)',
-              lineHeight: 1.1,
-              textWrap: 'balance',
-            }}
-          >
-            One Gateway for Corporate Procurement &amp; Integrated ERP Operations.
-          </h1>
+          {/* Right Column: Structured Multi-Category Overview Card */}
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+              <div className="flex items-center justify-between bg-[#0B2C4D] px-6 py-4 text-white">
+                <div>
+                  <p className="font-display text-sm font-bold tracking-[0.01em]">
+                    Cakupan Pengadaan Utama
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-300">
+                    Pasokan barang rutin &amp; kebutuhan proyek B2B
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-semibold text-[#E5B23A] tabular-nums">
+                  3 Kategori
+                </span>
+              </div>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            PT DomestiQ Hub Indonesia unites multi-category General Supplier capabilities with
-            Enterprise Resource Planning (ERP) systems so your procurement, inventory control, and
-            supply chain operations run faster, accurately, and measurably.
-          </p>
+              <div className="divide-y divide-slate-200">
+                {HERO_CATEGORIES.map((item) => (
+                  <a
+                    key={item.code}
+                    href="#kategori"
+                    className="group flex items-start gap-3.5 px-6 py-4 transition-colors hover:bg-[#F3F6FA]/70"
+                  >
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0B2C4D]/6 text-[#155799] transition-colors group-hover:bg-[#0B2C4D] group-hover:text-[#E5B23A]">
+                      {item.icon === 'it' && <Laptop className="h-4 w-4" aria-hidden="true" />}
+                      {item.icon === 'mro' && <HardHat className="h-4 w-4" aria-hidden="true" />}
+                      {item.icon === 'project' && (
+                        <PackageCheck className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-display text-sm font-bold text-[#0B2C4D]">
+                          {item.title}
+                        </p>
+                        <span className="font-mono text-[11px] font-medium text-slate-400 tabular-nums">
+                          {item.code}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                  </a>
+                ))}
+              </div>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={onConsultClick}
-              className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap shrink-0 rounded-lg bg-[#E5B23A] px-6 py-3 font-display text-sm font-bold text-[#0B2C4D] transition-colors duration-150 hover:bg-[#d8a42b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C4D]"
-            >
-              <span>Consult &amp; Request Quote</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-
-            <a
-              href="#solusi-bisnis"
-              className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap shrink-0 rounded-lg border border-[#0B2C4D]/25 bg-white px-6 py-3 font-display text-sm font-semibold text-[#0B2C4D] transition-colors duration-150 hover:border-[#0B2C4D] hover:bg-[#F3F6FA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155799]"
-            >
-              Explore Solutions
-            </a>
+              <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-[#F3F6FA] px-6 py-3.5">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#0B2C4D]">
+                  <FileText className="h-4 w-4 shrink-0 text-[#155799]" aria-hidden="true" />
+                  <span>Ekspor brosur PDF custom via E-Katalog</span>
+                </div>
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E5B23A]" aria-hidden="true" />
+              </div>
+            </div>
           </div>
+        </div>
 
-          <div className="mt-12 grid w-full max-w-2xl grid-cols-3 divide-x divide-slate-200 border-t border-slate-200 pt-7">
-            <div className="pr-3 sm:pr-6">
-              <p className="font-mono text-base font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
-                1 Gateway
-              </p>
-              <p className="mt-1 text-xs leading-snug text-slate-600 sm:text-sm">
-                B2B Supply &amp; ERP Control
-              </p>
-            </div>
-            <div className="px-3 sm:px-6">
-              <p className="font-mono text-base font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
-                5 Modules
-              </p>
-              <p className="mt-1 text-xs leading-snug text-slate-600 sm:text-sm">
-                Procurement through Finance
-              </p>
-            </div>
-            <div className="pl-3 sm:pl-6">
-              <p className="font-mono text-base font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
-                100% Legal
-              </p>
-              <p className="mt-1 text-xs leading-snug text-slate-600 sm:text-sm">
-                Registered Entity &amp; Tax Invoices
-              </p>
-            </div>
+        {/* Full-Width Key Proof Strip */}
+        <div className="mt-12 grid w-full grid-cols-1 gap-5 border-t border-slate-200 pt-7 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-slate-200">
+          <div className="sm:pr-6">
+            <p className="font-mono text-lg font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
+              3 Kategori Utama
+            </p>
+            <p className="mt-1 text-sm leading-snug text-slate-600">
+              IT Infrastructure, Industrial MRO &amp; Project Materials
+            </p>
+          </div>
+          <div className="sm:px-6">
+            <p className="font-mono text-lg font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
+              1 Mitra Resmi
+            </p>
+            <p className="mt-1 text-sm leading-snug text-slate-600">
+              Koordinasi terpusat dari penawaran hingga serah terima
+            </p>
+          </div>
+          <div className="sm:pl-6">
+            <p className="font-mono text-lg font-semibold whitespace-nowrap text-[#0B2C4D] tabular-nums sm:text-xl">
+              E-Katalog B2B
+            </p>
+            <p className="mt-1 text-sm leading-snug text-slate-600">
+              Telusuri produk &amp; ekspor brosur PDF custom otomatis
+            </p>
           </div>
         </div>
       </div>

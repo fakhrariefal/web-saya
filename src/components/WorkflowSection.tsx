@@ -13,18 +13,18 @@ export default function WorkflowSection() {
         <div className="flex flex-col justify-between gap-4 border-b border-white/12 pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold tracking-wide text-[#E5B23A]">
-              Integrated Workflow
+              Cara Kerja Pengadaan
             </p>
             <h2
               className="mt-2 font-display text-2xl font-bold tracking-[0.005em] text-white sm:text-3xl lg:text-[34px]"
               style={{ textWrap: 'balance' }}
             >
-              Four Structured B2B Stages from RFQ to Official Handover
+              Empat Tahap Sederhana dari Permintaan hingga Serah Terima Barang
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-slate-300">
-            Every stage is systematically documented so your procurement and finance teams maintain
-            end-to-end visibility.
+            Alur kerja yang ringkas agar tim purchasing, user lapangan, dan bagian keuangan
+            perusahaan Anda mendapatkan kepastian di setiap tahap.
           </p>
         </div>
 
@@ -48,7 +48,7 @@ export default function WorkflowSection() {
                       {stage.step}
                     </span>
                     <span className="text-xs font-medium text-slate-300">
-                      Stage {Number(stage.step)}
+                      Tahap {Number(stage.step)}
                     </span>
                   </div>
 
