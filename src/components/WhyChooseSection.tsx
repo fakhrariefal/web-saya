@@ -56,7 +56,7 @@ export default function WhyChooseSection() {
           {WHY_CHOOSE_REASONS.map((reason, idx) => (
             <ScrollReveal
               key={reason.id}
-              delayMs={getStaggerDelayMs(idx, 80, 320)}
+              delayMs={getStaggerDelayMs(idx, 120, 480)}
               className={`h-full ${reason.spanClass}`}
             >
               <article

@@ -29,39 +29,64 @@ export default function ScrollReveal({
     }
 
     const node = ref.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
+    if (!node) {
       setIsVisible(true);
       return;
     }
 
-    const rect = node.getBoundingClientRect();
-    if (rect.top <= window.innerHeight + 60) {
-      setIsVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 60) {
-            setIsVisible(true);
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      {
-        threshold: 0.01,
-        rootMargin: '0px 0px 60px 0px',
+    const checkPosition = () => {
+      const rect = node.getBoundingClientRect();
+      const triggerLine = window.innerHeight - 56;
+      if (rect.top <= triggerLine) {
+        setIsVisible(true);
+        return true;
       }
-    );
+      return false;
+    };
 
-    observer.observe(node);
+    // Reveal immediately only if already clearly inside the initial above-the-fold view
+    if (checkPosition()) {
+      return;
+    }
 
-    return () => observer.disconnect();
+    let observer: IntersectionObserver | null = null;
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight - 56) {
+              setIsVisible(true);
+              observer?.disconnect();
+              break;
+            }
+          }
+        },
+        {
+          threshold: 0.05,
+          rootMargin: '0px 0px -56px 0px',
+        }
+      );
+
+      observer.observe(node);
+    }
+
+    const handleScrollFallback = () => {
+      if (checkPosition()) {
+        observer?.disconnect();
+        window.removeEventListener('scroll', handleScrollFallback);
+      }
+    };
+
+    window.addEventListener('scroll', handleScrollFallback, { passive: true });
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('scroll', handleScrollFallback);
+    };
   }, []);
 
-  const hiddenTransform = direction === 'up' ? 'translate3d(0, 14px, 0)' : 'translate3d(0, 0, 0)';
+  const hiddenTransform = direction === 'up' ? 'translate3d(0, 32px, 0)' : 'translate3d(0, 0, 0)';
 
   return (
     <div
@@ -72,8 +97,8 @@ export default function ScrollReveal({
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'translate3d(0, 0, 0)' : hiddenTransform,
         transition:
-          'opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1)',
-        transitionDelay: `${delayMs}ms`,
+          'opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
+        transitionDelay: isVisible ? `${delayMs}ms` : '0ms',
         willChange: isVisible ? 'auto' : 'opacity, transform',
       }}
     >

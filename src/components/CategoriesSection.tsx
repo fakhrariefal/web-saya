@@ -61,7 +61,7 @@ export default function CategoriesSection({ onSelectCategoryForRfq }: Categories
             return (
               <ScrollReveal
                 key={category.id}
-                delayMs={getStaggerDelayMs(idx, 90, 270)}
+                delayMs={getStaggerDelayMs(idx, 140, 420)}
                 className="h-full"
               >
                 <article

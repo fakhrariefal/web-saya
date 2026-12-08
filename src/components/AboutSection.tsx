@@ -45,7 +45,7 @@ export default function AboutSection() {
 
           {/* Right Column: Two Equal Readiness Cards */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-6">
-            <ScrollReveal delayMs={90} className="h-full">
+            <ScrollReveal delayMs={130} className="h-full">
               <article className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-6">
                 <div>
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2C4D]/8 text-[#155799]">
@@ -62,7 +62,7 @@ export default function AboutSection() {
               </article>
             </ScrollReveal>
 
-            <ScrollReveal delayMs={180} className="h-full">
+            <ScrollReveal delayMs={260} className="h-full">
               <article className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-6">
                 <div>
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2C4D]/8 text-[#155799]">

@@ -50,7 +50,7 @@ export default function WorkflowSection() {
             return (
               <ScrollReveal
                 key={stage.step}
-                delayMs={getStaggerDelayMs(idx, 90, 270)}
+                delayMs={getStaggerDelayMs(idx, 140, 420)}
                 className="h-full"
               >
                 <button
