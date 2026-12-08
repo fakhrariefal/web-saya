@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ExternalLink } from 'lucide-react';
-import { ECATALOG_URL } from '../utils/rfq';
+import { ExternalLink, Lock } from 'lucide-react';
+import { ECATALOG_URL, INTERNAL_WEBSITE_URL } from '../utils/rfq';
 
 const FOOTER_LINKS = [
   { label: 'About Us', href: '#about' },
@@ -60,9 +60,8 @@ export default function Footer() {
             ))}
           </nav>
 
-          {/* Right: Copyright + E-Catalog Action */}
+          {/* Right: E-Catalog Action */}
           <div className="flex flex-col items-start gap-1.5 text-xs text-slate-500 md:col-span-3 md:items-end md:text-right">
-            <p>© 2026 PT DomestiQ Hub Indonesia. All Rights Reserved.</p>
             <a
               href={ECATALOG_URL}
               target="_blank"
@@ -72,7 +71,22 @@ export default function Footer() {
               <span>Open B2B E-Catalog</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
+            <p>Bekasi, West Java · Indonesia</p>
           </div>
+        </div>
+
+        {/* Very Bottom Bar: Copyright & Internal Website Access */}
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-slate-200/80 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center">
+          <p>© 2026 PT DomestiQ Hub Indonesia. All Rights Reserved.</p>
+          <a
+            href={INTERNAL_WEBSITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 font-medium text-slate-500 transition-colors hover:text-[#0B2C4D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#155799]"
+          >
+            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Internal Website</span>
+          </a>
         </div>
       </div>
     </footer>

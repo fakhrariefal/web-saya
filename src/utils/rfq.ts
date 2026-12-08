@@ -24,6 +24,7 @@ export const CORPORATE_EMAIL = 'marketing@domestiqhub.com';
 export const CORPORATE_WEBSITE = 'www.domestiqhub.com';
 export const ECATALOG_URL =
   'https://gen-lang-client-0621052252.web.app/?catalog=1&c=3843cdd5-98a3-49e8-9d1d-738447212794';
+export const INTERNAL_WEBSITE_URL = 'https://gen-lang-client-0621052252.web.app';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
