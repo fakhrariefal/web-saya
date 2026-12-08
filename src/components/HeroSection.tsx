@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, BookOpen, HardHat, Laptop, Leaf, PackageCheck, ShieldCheck } from 'lucide-react';
 import heroWarehouseImg from '../assets/images/hero_procurement_hub_1796686348995.jpg';
 import { ECATALOG_URL } from '../utils/rfq';
+import ParallaxBackdrop from './ParallaxBackdrop';
 
 interface HeroSectionProps {
   onConsultClick: () => void;
@@ -35,15 +36,11 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
 
   return (
     <section id="top" className="relative bg-white pb-8 sm:pb-12">
-      {/* Full-Bleed Dark Warehouse Photographic Hero with Fixed Background on Desktop */}
+      {/* Full-Bleed Dark Warehouse Photographic Hero with Cross-Device GPU Parallax */}
       <div className="relative overflow-hidden bg-[#061A2E] text-white">
         {!heroImgFailed && (
           <>
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-cover bg-center bg-scroll lg:bg-fixed"
-              style={{ backgroundImage: `url(${heroWarehouseImg})` }}
-            />
+            <ParallaxBackdrop imageUrl={heroWarehouseImg} speed={0.24} maxOffset={68} anchor="top" />
             <img
               src={heroWarehouseImg}
               alt="PT DomestiQ Hub Indonesia logistics and multi-category procurement distribution hub"

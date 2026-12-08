@@ -2,6 +2,7 @@ import { useState } from 'react';
 import heroWarehouseImg from '../assets/images/hero_procurement_hub_1796686348995.jpg';
 import { WORKFLOW_STAGES } from '../data/companyData';
 import { getStaggerDelayMs } from '../utils/scrollEffects';
+import ParallaxBackdrop from './ParallaxBackdrop';
 import ScrollReveal from './ScrollReveal';
 
 export default function WorkflowSection() {
@@ -12,15 +13,17 @@ export default function WorkflowSection() {
       id="how-it-works"
       className="relative overflow-hidden bg-[#061A2E] py-16 text-white sm:py-20 lg:py-24"
     >
-      {/* Fixed Background Backdrop + Deep Navy Scrim for Contrast */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-cover bg-center bg-scroll opacity-25 lg:bg-fixed"
-        style={{ backgroundImage: `url(${heroWarehouseImg})` }}
+      {/* Cross-Device GPU Parallax Backdrop + Deep Navy Scrim for Contrast */}
+      <ParallaxBackdrop
+        imageUrl={heroWarehouseImg}
+        speed={0.14}
+        maxOffset={68}
+        anchor="center"
+        className="opacity-30"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#061A2E]/92 via-[#061A2E]/88 to-[#061A2E]/95"
+        className="absolute inset-0 bg-gradient-to-b from-[#061A2E]/90 via-[#061A2E]/86 to-[#061A2E]/94"
       />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-6">

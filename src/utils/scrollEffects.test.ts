@@ -19,6 +19,8 @@ test('calculateParallaxOffset clamps vertical travel cleanly within safe bounds'
   assert.equal(calculateParallaxOffset(100, 0, 0.18, 44), 18);
   assert.equal(calculateParallaxOffset(5000, 0, 0.18, 44), 44);
   assert.equal(calculateParallaxOffset(-5000, 0, 0.18, 44), -44);
+  assert.equal(calculateParallaxOffset(2800, 3000, 0.26, 68), -52);
+  assert.equal(calculateParallaxOffset(3200, 3000, 0.26, 68), 52);
 });
 
 test('shouldAnimateMotion respects prefers-reduced-motion setting', () => {
