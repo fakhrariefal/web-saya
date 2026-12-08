@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, CheckCircle2, Copy, Mail, MessageSquare } from 'lucide-react';
 import { LEGALITY_RECORDS } from '../data/companyData';
 import { CORPORATE_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../utils/rfq';
+import ScrollReveal from './ScrollReveal';
 
 export default function LegalitySection() {
   const [copiedField, setCopiedField] = useState<string | null>(null);
@@ -20,9 +21,10 @@ export default function LegalitySection() {
 
   return (
     <div id="legality" className="scroll-mt-24 lg:col-span-6">
-      <p className="text-sm font-semibold text-[#155799]">
-        Legal Standing &amp; B2B Trust
-      </p>
+      <ScrollReveal delayMs={0}>
+        <p className="text-sm font-semibold text-[#155799]">
+          Legal Standing &amp; B2B Trust
+        </p>
       <h2
         className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0B2C4D] sm:text-3xl"
         style={{ textWrap: 'balance' }}
@@ -145,6 +147,7 @@ export default function LegalitySection() {
           </div>
         </a>
       </div>
+      </ScrollReveal>
     </div>
   );
 }

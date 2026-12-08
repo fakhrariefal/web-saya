@@ -35,16 +35,23 @@ export default function HeroSection({ onConsultClick }: HeroSectionProps) {
 
   return (
     <section id="top" className="relative bg-white pb-8 sm:pb-12">
-      {/* Full-Bleed Dark Warehouse Photographic Hero */}
+      {/* Full-Bleed Dark Warehouse Photographic Hero with Fixed Background on Desktop */}
       <div className="relative overflow-hidden bg-[#061A2E] text-white">
         {!heroImgFailed && (
-          <img
-            src={heroWarehouseImg}
-            alt="PT DomestiQ Hub Indonesia logistics and multi-category procurement distribution hub"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-            referrerPolicy="no-referrer"
-            onError={() => setHeroImgFailed(true)}
-          />
+          <>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-cover bg-center bg-scroll lg:bg-fixed"
+              style={{ backgroundImage: `url(${heroWarehouseImg})` }}
+            />
+            <img
+              src={heroWarehouseImg}
+              alt="PT DomestiQ Hub Indonesia logistics and multi-category procurement distribution hub"
+              className="sr-only"
+              referrerPolicy="no-referrer"
+              onError={() => setHeroImgFailed(true)}
+            />
+          </>
         )}
 
         {/* Measured Contrast Scrim keeping DQH Navy Palette & WCAG AA Legibility */}

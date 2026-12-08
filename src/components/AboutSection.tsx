@@ -1,4 +1,5 @@
 import { CalendarCheck2, ClipboardCheck } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 export default function AboutSection() {
   return (
@@ -6,7 +7,7 @@ export default function AboutSection() {
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Core Narrative + Tabular Metrics Strip */}
-          <div className="lg:col-span-6">
+          <ScrollReveal className="lg:col-span-6" delayMs={0}>
             <p className="text-sm font-semibold text-[#155799]">
               About PT DomestiQ Hub Indonesia
             </p>
@@ -40,39 +41,43 @@ export default function AboutSection() {
                 <p className="mt-1 text-xs leading-snug text-slate-500">Complete Handover Docs</p>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Two Equal Readiness Cards */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-6">
-            <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6">
-              <div>
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2C4D]/8 text-[#155799]">
-                  <CalendarCheck2 className="h-5 w-5" aria-hidden="true" />
+            <ScrollReveal delayMs={90} className="h-full">
+              <article className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-6">
+                <div>
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2C4D]/8 text-[#155799]">
+                    <CalendarCheck2 className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 font-display text-base font-bold text-[#0B2C4D]">
+                    Routine Supply Focus
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    Supports recurring operational consumables and factory spice raw materials on
+                    predictable delivery schedules so business units stay properly stocked.
+                  </p>
                 </div>
-                <h3 className="mt-5 font-display text-base font-bold text-[#0B2C4D]">
-                  Routine Supply Focus
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Supports recurring operational consumables and factory spice raw materials on
-                  predictable delivery schedules so business units stay properly stocked.
-                </p>
-              </div>
-            </article>
+              </article>
+            </ScrollReveal>
 
-            <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6">
-              <div>
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2C4D]/8 text-[#155799]">
-                  <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
+            <ScrollReveal delayMs={180} className="h-full">
+              <article className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-6">
+                <div>
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B2C4D]/8 text-[#155799]">
+                    <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 font-display text-base font-bold text-[#0B2C4D]">
+                    Project Readiness
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    Prepares multi-category items matching exact technical specifications with
+                    complete delivery notes, BAST handover certificates, and formal invoicing.
+                  </p>
                 </div>
-                <h3 className="mt-5 font-display text-base font-bold text-[#0B2C4D]">
-                  Project Readiness
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Prepares multi-category items matching exact technical specifications with
-                  complete delivery notes, BAST handover certificates, and formal invoicing.
-                </p>
-              </div>
-            </article>
+              </article>
+            </ScrollReveal>
           </div>
         </div>
       </div>

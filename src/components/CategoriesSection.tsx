@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { ArrowRight, CheckCircle2, HardHat, Laptop, Leaf, PackageCheck } from 'lucide-react';
 import { PROCUREMENT_CATEGORIES, type ProcurementCategoryItem } from '../data/companyData';
 import type { ProcurementCategoryOption } from '../utils/rfq';
+import { getStaggerDelayMs } from '../utils/scrollEffects';
+import ScrollReveal from './ScrollReveal';
 
 interface CategoriesSectionProps {
   onSelectCategoryForRfq: (category: ProcurementCategoryOption) => void;
@@ -30,35 +32,41 @@ export default function CategoriesSection({ onSelectCategoryForRfq }: Categories
   return (
     <section id="categories" className="bg-[#F3F6FA] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[1200px] px-6">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#155799]">
-              Procurement Scope &amp; Categories
+        <ScrollReveal delayMs={0}>
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold text-[#155799]">
+                Procurement Scope &amp; Categories
+              </p>
+              <h2
+                className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0B2C4D] sm:text-3xl lg:text-[34px]"
+                style={{ textWrap: 'balance' }}
+              >
+                Four Core Categories Built for Operations &amp; Production
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-slate-600">
+              Every supply category is structured so teams receive goods and factory raw materials to
+              exact specifications, on time, and backed by orderly documentation.
             </p>
-            <h2
-              className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0B2C4D] sm:text-3xl lg:text-[34px]"
-              style={{ textWrap: 'balance' }}
-            >
-              Four Core Categories Built for Operations &amp; Production
-            </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-slate-600">
-            Every supply category is structured so teams receive goods and factory raw materials to
-            exact specifications, on time, and backed by orderly documentation.
-          </p>
-        </div>
+        </ScrollReveal>
 
         {/* 2x2 Photo-Backed Category Grid */}
         <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
-          {PROCUREMENT_CATEGORIES.map((category) => {
+          {PROCUREMENT_CATEGORIES.map((category, idx) => {
             const activeView = getActiveView(category.id);
             const imgFailed = Boolean(failedImages[category.id]);
 
             return (
-              <article
+              <ScrollReveal
                 key={category.id}
-                className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-150 hover:border-[#155799]/40"
+                delayMs={getStaggerDelayMs(idx, 90, 270)}
+                className="h-full"
               >
+                <article
+                  className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-150 hover:border-[#155799]/40"
+                >
                 <div>
                   {/* 16:9 Product Photography Header with Zero-Broken-Image Fallback */}
                   <div className="relative h-52 w-full overflow-hidden bg-[#0B2C4D] sm:h-56">
@@ -174,7 +182,8 @@ export default function CategoriesSection({ onSelectCategoryForRfq }: Categories
                     <ArrowRight className="h-4 w-4 text-[#E5B23A]" aria-hidden="true" />
                   </button>
                 </div>
-              </article>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>

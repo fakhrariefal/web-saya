@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { ECATALOG_STEPS } from '../data/companyData';
 import { ECATALOG_URL } from '../utils/rfq';
+import ScrollReveal from './ScrollReveal';
 
 function renderHighlightIcon(kind: 'it' | 'mro' | 'project' | 'spices' | 'check') {
   const props = { className: 'h-4 w-4 shrink-0 text-[#155799]', 'aria-hidden': true as const };
@@ -37,7 +38,7 @@ export default function CatalogSection() {
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Side: Concise Value Proposition & CTAs */}
-          <div className="lg:col-span-5">
+          <ScrollReveal className="lg:col-span-5" delayMs={0}>
             <p className="text-sm font-semibold text-[#155799]">
               Product Selection Support Tool
             </p>
@@ -71,10 +72,10 @@ export default function CatalogSection() {
                 Send Item List
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Side: Interactive Step Guide Card with 2x2 Grid */}
-          <div className="lg:col-span-7">
+          <ScrollReveal className="lg:col-span-7" delayMs={120}>
             <div className="rounded-xl border border-slate-200 bg-[#F3F6FA]/60 p-6 sm:p-7">
               <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
                 <div>
@@ -141,7 +142,7 @@ export default function CatalogSection() {
                 </p>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

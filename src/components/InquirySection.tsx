@@ -8,6 +8,7 @@ import {
   type ProcurementCategoryOption,
   type RfqValidationErrors,
 } from '../utils/rfq';
+import ScrollReveal from './ScrollReveal';
 
 interface InquirySectionProps {
   selectedCategory: ProcurementCategoryOption;
@@ -82,7 +83,8 @@ export default function InquirySection({
 
   return (
     <div id="contact" className="scroll-mt-24 lg:col-span-6">
-      <div className="rounded-xl border border-slate-200 bg-[#F3F6FA]/50 p-6 sm:p-8">
+      <ScrollReveal delayMs={120}>
+        <div className="rounded-xl border border-slate-200 bg-[#F3F6FA]/50 p-6 sm:p-8">
         {!submittedPayload ? (
           <form onSubmit={handleSubmit} noValidate aria-label="Request Quotation Form">
             <div className="border-b border-slate-200 pb-4">
@@ -302,7 +304,8 @@ export default function InquirySection({
             </div>
           </div>
         )}
-      </div>
+        </div>
+      </ScrollReveal>
     </div>
   );
 }
